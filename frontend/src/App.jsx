@@ -4,8 +4,9 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AdminRoute from './components/AdminRoute.jsx';
-import Navbar from './components/Navbar.jsx';
 import Skeleton from './components/Skeleton.jsx';
+
+const Navbar = lazy(() => import('./components/Navbar.jsx'));
 
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
