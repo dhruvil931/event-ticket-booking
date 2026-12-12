@@ -1,30 +1,5 @@
-import { useEffect, useState } from 'react';
 import { Calendar, DollarSign, Ticket } from 'lucide-react';
-
-// Animates a number from 0 to target using requestAnimationFrame under 800 ms.
-function useCountUp(target, duration = 650) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || target === 0) {
-      setValue(target);
-      return undefined;
-    }
-
-    let rafId;
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      setValue(Math.round(target * progress));
-      if (progress < 1) rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [target, duration]);
-
-  return value;
-}
+import { useCountUp } from '../hooks/useCountUp.js';
 
 // Displays animated summary stats cards for total events, seats sold, and revenue.
 export default function AdminStats({ events }) {

@@ -34,7 +34,7 @@ function AuthenticatedLayout({ children }) {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Navbar />
-      <div key={pathname} className="animate-fade-up">
+      <div key={pathname} className="animate-page-3d">
         {children}
       </div>
     </div>

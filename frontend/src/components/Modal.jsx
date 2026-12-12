@@ -31,7 +31,7 @@ export default function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidth} rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl p-6 animate-scale-in`}
+        className={`w-full ${maxWidth} rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl p-6 animate-modal-3d`}
       >
         {(title || onClose) && (
           <div className="flex items-start justify-between gap-3 mb-4">
