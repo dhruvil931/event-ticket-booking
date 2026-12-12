@@ -1,0 +1,129 @@
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, Ticket, Sparkles } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext.jsx';
+import { getErrorMessage } from '../utils/formatters.js';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Validates login or registration form values and returns a map of inline errors.
+function validateForm(isRegister, { name, email, password }) {
+  const errors = {};
+  if (isRegister && !name.trim()) errors.name = 'Name is required';
+  if (!EMAIL_RE.test(email.trim())) errors.email = 'Please enter a valid email address';
+  if (!password) errors.password = 'Password is required';
+  else if (isRegister && password.length < 8) errors.password = 'Password must be at least 8 characters';
+  return errors;
+}
+
+// Displays the split-screen login and registration experience with inline validation.
+export default function LoginPage() {
+  const { token, login, register } = useAuth();
+  const navigate = useNavigate();
+  const [isRegister, setIsRegister] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+
+  if (token) return <Navigate to="/" replace />;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const nextErrors = validateForm(isRegister, form);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      if (isRegister) {
+        await register({ name: form.name.trim(), email: form.email.trim(), password: form.password });
+        toast.success('Account created! Welcome to StagePass.');
+      } else {
+        await login({ email: form.email.trim(), password: form.password });
+        toast.success('Welcome back!');
+      }
+      navigate('/');
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Authentication failed'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-slate-50 dark:bg-slate-950">
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white">
+        <div className="flex items-center gap-3 font-extrabold text-2xl">
+          <span className="p-2.5 rounded-2xl bg-white/15 backdrop-blur-sm"><Ticket className="w-6 h-6" /></span>
+          StagePass
+        </div>
+        <div className="space-y-4 max-w-md">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15">
+            <Sparkles className="w-3.5 h-3.5" /> Live Events & Passes
+          </span>
+          <h1 className="text-4xl font-extrabold leading-tight">Book unforgettable live experiences in seconds.</h1>
+          <p className="text-indigo-100 leading-relaxed">Concerts, tech summits, stadium finals, and theatre — real-time seats with instant confirmation.</p>
+        </div>
+        <p className="text-xs text-indigo-200">StagePass Ticketing Platform</p>
+      </div>
+
+      <div className="flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl p-8 space-y-6">
+          <div>
+            <h2 className="text-2xl font-extrabold">{isRegister ? 'Create your account' : 'Welcome back'}</h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              {isRegister ? 'Sign up to browse and book live events.' : 'Enter your credentials to access your tickets.'}
+            </p>
+          </div>
+
+          <form noValidate onSubmit={handleSubmit} className="space-y-4">
+            {isRegister && (
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium mb-1">Full Name</label>
+                <input id="name" type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name}</p>}
+              </div>
+            )}
+
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium mb-1">Email</label>
+              <input id="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+              {errors.email && <p className="mt-1 text-xs text-rose-500">{errors.email}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium mb-1">Password</label>
+              <div className="relative">
+                <input id="password" type={showPassword ? 'text' : 'password'} value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+              {errors.password && <p className="mt-1 text-xs text-rose-500">{errors.password}</p>}
+            </div>
+
+            <button type="submit" disabled={submitting}
+              className="w-full py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:opacity-95 disabled:opacity-60 shadow-md transition">
+              {submitting ? 'Please wait...' : isRegister ? 'Register' : 'Sign in'}
+            </button>
+          </form>
+
+          <div className="text-center pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onClick={() => { setIsRegister((prev) => !prev); setErrors({}); }}
+              className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              {isRegister ? 'Already have an account? Back to login' : 'Create account'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

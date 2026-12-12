@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+
+# Local SQLite database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Test coverage and build output
+coverage/
+backend/coverage/
+frontend/coverage/
+frontend/dist/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
