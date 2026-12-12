@@ -15,6 +15,7 @@ export function createTestDb() {
 // Clears all table rows in foreign-key order so each test starts with a clean DB.
 export function resetTestDb(db) {
   db.exec(`
+    DELETE FROM favorites;
     DELETE FROM bookings;
     DELETE FROM events;
     DELETE FROM users;

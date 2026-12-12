@@ -61,6 +61,20 @@ function createBookingsTable(db) {
   `);
 }
 
+// Creates the favorites table linking users to their saved events.
+function createFavoritesTable(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS favorites (
+      user_id INTEGER NOT NULL,
+      event_id INTEGER NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, event_id),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+    )
+  `);
+}
+
 // Opens a real SQLite file database, enables foreign keys, and initializes tables.
 export function openDatabase(dbPath = process.env.DB_PATH || './data/tickets.db') {
   ensureDirectoryExists(dbPath);
@@ -69,5 +83,6 @@ export function openDatabase(dbPath = process.env.DB_PATH || './data/tickets.db'
   createUsersTable(db);
   createEventsTable(db);
   createBookingsTable(db);
+  createFavoritesTable(db);
   return db;
 }

@@ -295,4 +295,51 @@ describe('Phase 2: Events CRUD API', () => {
       expect(res.body).toEqual({ error: expect.any(String) });
     });
   });
+
+  describe('GET /api/events/:id', () => {
+    test('returns 401 when unauthenticated', async () => {
+      const eventId = insertEventRow(db, { code: 'DET-401' });
+
+      const res = await request(app).get(`/api/events/${eventId}`);
+
+      expect(res.status).toBe(401);
+    });
+
+    test('returns 200 with full event details when event exists', async () => {
+      const eventId = insertEventRow(db, {
+        code: 'DET-101',
+        name: 'Acoustic Evening',
+        venue: 'Blue Hall',
+        category: 'concert',
+        price: 799,
+        total_seats: 120,
+        seats_available: 45,
+      });
+
+      const res = await request(app)
+        .get(`/api/events/${eventId}`)
+        .set('Authorization', `Bearer ${userToken}`);
+
+      expect(res.status).toBe(200);
+      expect(res.body.event).toMatchObject({
+        id: eventId,
+        code: 'DET-101',
+        name: 'Acoustic Evening',
+        venue: 'Blue Hall',
+        category: 'concert',
+        price: 799,
+        total_seats: 120,
+        seats_available: 45,
+      });
+    });
+
+    test('returns 404 when event does not exist', async () => {
+      const res = await request(app)
+        .get('/api/events/99999')
+        .set('Authorization', `Bearer ${userToken}`);
+
+      expect(res.status).toBe(404);
+      expect(res.body).toEqual({ error: expect.any(String) });
+    });
+  });
 });

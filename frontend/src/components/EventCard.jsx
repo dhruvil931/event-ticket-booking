@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, Ticket } from 'lucide-react';
+import { Calendar, Heart, MapPin, Ticket } from 'lucide-react';
 import { CATEGORY_STYLES, formatEventDate, formatPrice, getEventTimingHint } from '../utils/formatters.js';
 import { useTilt } from '../hooks/useTilt.js';
 import Badge from './Badge.jsx';
 import Button from './Button.jsx';
 
-// Displays a 3D tilt-enabled event card with glare, seats progress bar, and booking action.
-function EventCard({ event, onBook, index = 0 }) {
+// Displays a 3D tilt-enabled event card with favorite heart, glare, and seats bar.
+function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index = 0 }) {
   const { ref, tiltHandlers } = useTilt(8);
   const style = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.concert;
   const hasStarted = new Date(event.date_time).getTime() <= Date.now();
@@ -35,9 +35,21 @@ function EventCard({ event, onBook, index = 0 }) {
           <Badge variant="glass">{style.label}</Badge>
           <h3 className="mt-3 text-lg font-bold leading-snug">{event.name}</h3>
         </div>
-        <span className="shrink-0 text-sm font-bold px-3 py-1 rounded-xl bg-slate-950/30">
-          {event.price === 0 ? 'Free' : formatPrice(event.price)}
-        </span>
+        <div className="flex flex-col items-end gap-2 shrink-0">
+          <span className="text-sm font-bold px-3 py-1 rounded-xl bg-slate-950/30">
+            {event.price === 0 ? 'Free' : formatPrice(event.price)}
+          </span>
+          {onToggleFavorite && (
+            <button
+              type="button"
+              aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggleFavorite(event.id); }}
+              className="p-1.5 rounded-full bg-slate-950/30 hover:bg-slate-950/50 active:scale-90 transition-transform duration-150"
+            >
+              <Heart key={isFavorited ? 'fav' : 'unfav'} className={`w-4 h-4 animate-pop ${isFavorited ? 'fill-rose-400 text-rose-400' : 'text-white'}`} />
+            </button>
+          )}
+        </div>
       </Link>
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4 relative z-10">
@@ -47,10 +59,7 @@ function EventCard({ event, onBook, index = 0 }) {
             <span className="truncate">{event.venue}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-indigo-500 shrink-0" />
-              {formatEventDate(event.date_time)}
-            </span>
+            <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4 text-indigo-500 shrink-0" />{formatEventDate(event.date_time)}</span>
             {timingHint && <Badge variant="conference">{timingHint}</Badge>}
           </div>
           <div className="space-y-1.5 pt-1">
@@ -62,12 +71,7 @@ function EventCard({ event, onBook, index = 0 }) {
               {isLowSeats && <Badge variant="warning" pulse>Few left</Badge>}
             </div>
             <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div
-                style={{ transform: `scaleX(${ratio})` }}
-                className={`h-full w-full origin-left transition-transform duration-200 ease-out rounded-full ${
-                  isLowSeats ? 'bg-amber-500' : 'bg-gradient-to-r from-indigo-500 to-violet-500'
-                }`}
-              />
+              <div style={{ transform: `scaleX(${ratio})` }} className={`h-full w-full origin-left transition-transform duration-200 ease-out rounded-full ${isLowSeats ? 'bg-amber-500' : 'bg-gradient-to-r from-indigo-500 to-violet-500'}`} />
             </div>
           </div>
         </div>
