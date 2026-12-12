@@ -7,10 +7,15 @@ import AdminRoute from './components/AdminRoute.jsx';
 import Skeleton from './components/Skeleton.jsx';
 
 const Navbar = lazy(() => import('./components/Navbar.jsx'));
-
+const MobileBottomNav = lazy(() => import('./components/MobileBottomNav.jsx'));
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const HomePage = lazy(() => import('./pages/HomePage.jsx'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
+const EventDetailsPage = lazy(() => import('./pages/EventDetailsPage.jsx'));
+const CalendarPage = lazy(() => import('./pages/CalendarPage.jsx'));
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage.jsx'));
 const MyBookingsPage = lazy(() => import('./pages/MyBookingsPage.jsx'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
@@ -28,25 +33,24 @@ function PageLoader() {
   );
 }
 
-// Wraps authenticated pages with the sticky navbar and route fade-up transition.
+// Wraps authenticated pages with the top navbar, 3D page transition, and mobile bottom tabs.
 function AuthenticatedLayout({ children }) {
   const { pathname } = useLocation();
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen pb-20 md:pb-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Navbar />
       <div key={pathname} className="animate-page-3d">
         {children}
       </div>
+      <MobileBottomNav />
     </div>
   );
 }
 
-// Configures code-split routes, visibility animation pausing, and themed toasts.
+// Configures code-split V2 routes, tab visibility pausing, and themed toast notifications.
 export default function App() {
   useEffect(() => {
-    const syncVisibility = () => {
-      document.documentElement.classList.toggle('tab-hidden', document.hidden);
-    };
+    const syncVisibility = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
     document.addEventListener('visibilitychange', syncVisibility);
     return () => document.removeEventListener('visibilitychange', syncVisibility);
   }, []);
@@ -63,8 +67,13 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/" element={<ProtectedRoute><AuthenticatedLayout><DashboardPage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/" element={<ProtectedRoute><AuthenticatedLayout><HomePage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/events" element={<ProtectedRoute><AuthenticatedLayout><DashboardPage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/events/:id" element={<ProtectedRoute><AuthenticatedLayout><EventDetailsPage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/calendar" element={<ProtectedRoute><AuthenticatedLayout><CalendarPage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/favorites" element={<ProtectedRoute><AuthenticatedLayout><FavoritesPage /></AuthenticatedLayout></ProtectedRoute>} />
             <Route path="/bookings" element={<ProtectedRoute><AuthenticatedLayout><MyBookingsPage /></AuthenticatedLayout></ProtectedRoute>} />
+            <Route path="/profile" element={<ProtectedRoute><AuthenticatedLayout><ProfilePage /></AuthenticatedLayout></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><AuthenticatedLayout><AdminPage /></AuthenticatedLayout></AdminRoute>} />
             <Route path="*" element={<AuthenticatedLayout><NotFoundPage /></AuthenticatedLayout>} />
           </Routes>
