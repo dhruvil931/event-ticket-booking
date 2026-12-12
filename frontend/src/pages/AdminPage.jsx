@@ -5,11 +5,14 @@ import {
   fetchEvents, createEventRequest, updateEventRequest, deleteEventRequest, addSeatsRequest,
 } from '../api/eventsApi.js';
 import { formatEventDate, formatPrice, getErrorMessage } from '../utils/formatters.js';
+import AdminStats from '../components/AdminStats.jsx';
 import EventFormModal from '../components/EventFormModal.jsx';
 import AddSeatsModal from '../components/AddSeatsModal.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
+import Button from '../components/Button.jsx';
+import Skeleton from '../components/Skeleton.jsx';
 
-// Displays the admin event management dashboard with create, edit, add-seats, and delete actions.
+// Displays the admin stats row, events management table, and CRUD modals.
 export default function AdminPage() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -90,11 +93,12 @@ export default function AdminPage() {
           <h1 className="text-3xl font-extrabold">Admin Panel</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Manage events, capacity, and pricing.</p>
         </div>
-        <button type="button" onClick={() => { setEditingEvent(null); setFormOpen(true); }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm">
+        <Button onClick={() => { setEditingEvent(null); setFormOpen(true); }}>
           <Plus className="w-4 h-4" /> New Event
-        </button>
+        </Button>
       </div>
+
+      <AdminStats events={events} />
 
       <div className="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-x-auto">
         <table className="w-full text-left text-sm">
@@ -109,7 +113,7 @@ export default function AdminPage() {
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {loading ? (
-              <tr><td colSpan="5" className="px-4 py-8 text-center text-slate-400">Loading events...</td></tr>
+              <tr><td colSpan="5" className="p-4"><Skeleton className="h-24 rounded-xl" /></td></tr>
             ) : events.map((ev) => (
               <tr key={ev.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                 <td className="px-4 py-3">
@@ -119,16 +123,10 @@ export default function AdminPage() {
                 <td className="px-4 py-3 whitespace-nowrap">{formatEventDate(ev.date_time)}</td>
                 <td className="px-4 py-3 font-medium">{formatPrice(ev.price)}</td>
                 <td className="px-4 py-3">{ev.seats_available} / {ev.total_seats}</td>
-                <td className="px-4 py-3 text-right space-x-2 whitespace-nowrap">
-                  <button type="button" title="Add seats" onClick={() => setSeatsEvent(ev)} className="p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
-                    <Armchair className="w-4 h-4" />
-                  </button>
-                  <button type="button" title="Edit event" onClick={() => { setEditingEvent(ev); setFormOpen(true); }} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button type="button" title="Delete event" onClick={() => setDeleteTarget(ev)} className="p-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950 text-rose-600 dark:text-rose-400">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                <td className="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                  <button type="button" title="Add seats" onClick={() => setSeatsEvent(ev)} className="p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400"><Armchair className="w-4 h-4" /></button>
+                  <button type="button" title="Edit event" onClick={() => { setEditingEvent(ev); setFormOpen(true); }} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><Pencil className="w-4 h-4" /></button>
+                  <button type="button" title="Delete event" onClick={() => setDeleteTarget(ev)} className="p-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950 text-rose-600 dark:text-rose-400"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>
             ))}

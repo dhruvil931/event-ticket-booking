@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import Modal from './Modal.jsx';
+import Button from './Button.jsx';
 
 // Formats a UTC ISO timestamp for HTML datetime-local inputs.
 function toLocalInputValue(isoString) {
@@ -31,8 +32,6 @@ export default function EventFormModal({ isOpen, initialEvent, isSubmitting, onC
     }
   }, [initialEvent, isOpen]);
 
-  if (!isOpen) return null;
-
   const handleSubmit = (e) => {
     e.preventDefault();
     onSave({
@@ -47,21 +46,17 @@ export default function EventFormModal({ isOpen, initialEvent, isSubmitting, onC
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm';
+    'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold">{initialEvent ? 'Edit Event' : 'Create Event'}</h2>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
+    <Modal
+      isOpen={isOpen}
+      onClose={isSubmitting ? undefined : onClose}
+      maxWidth="max-w-lg"
+      subtitle="Event Management"
+      title={initialEvent ? 'Edit Event' : 'Create Event'}
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input required placeholder="Code (e.g. CON-101)" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} className={inputClass} />
           <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass}>
@@ -76,24 +71,18 @@ export default function EventFormModal({ isOpen, initialEvent, isSubmitting, onC
         <input required placeholder="Venue" value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} className={inputClass} />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input required type="datetime-local" value={form.dateTime} onChange={(e) => setForm({ ...form, dateTime: e.target.value })} className={`${inputClass} sm:col-span-1`} />
+          <input required type="datetime-local" value={form.dateTime} onChange={(e) => setForm({ ...form, dateTime: e.target.value })} className={inputClass} />
           <input required type="number" min="0" step="0.01" placeholder="Price ($)" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className={inputClass} />
           <input required type="number" min="0" step="1" placeholder="Total Seats" value={form.seats} onChange={(e) => setForm({ ...form, seats: e.target.value })} className={inputClass} />
         </div>
 
         <div className="flex justify-end gap-3 pt-2">
-          <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white disabled:opacity-60"
-          >
+          <Button variant="secondary" disabled={isSubmitting} onClick={onClose}>Cancel</Button>
+          <Button type="submit" loading={isSubmitting}>
             {isSubmitting ? 'Saving...' : initialEvent ? 'Save Changes' : 'Create Event'}
-          </button>
+          </Button>
         </div>
       </form>
-    </div>
+    </Modal>
   );
 }

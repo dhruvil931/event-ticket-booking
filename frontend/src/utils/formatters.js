@@ -1,24 +1,20 @@
-// Category accent gradients and badge colors for consistent visual grouping.
+// Category accent gradients and labels matching the design system palette.
 export const CATEGORY_STYLES = {
   concert: {
     label: 'Concert',
-    gradient: 'from-violet-600 to-purple-600',
-    badge: 'bg-violet-500/15 text-violet-600 dark:text-violet-300 border-violet-500/30',
+    gradient: 'from-violet-600 via-purple-600 to-fuchsia-600',
   },
   conference: {
     label: 'Conference',
-    gradient: 'from-blue-600 to-indigo-600',
-    badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-300 border-blue-500/30',
+    gradient: 'from-sky-500 via-blue-600 to-indigo-600',
   },
   sports: {
     label: 'Sports',
-    gradient: 'from-emerald-600 to-teal-600',
-    badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30',
+    gradient: 'from-emerald-500 via-teal-600 to-cyan-600',
   },
   theatre: {
     label: 'Theatre',
-    gradient: 'from-rose-600 to-pink-600',
-    badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30',
+    gradient: 'from-rose-500 via-pink-600 to-fuchsia-600',
   },
 };
 

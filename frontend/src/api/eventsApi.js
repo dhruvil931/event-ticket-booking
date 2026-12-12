@@ -1,20 +1,20 @@
 import apiClient from './client.js';
 
-// Fetches all upcoming events sorted by date ascending.
-export async function fetchEvents() {
-  const { data } = await apiClient.get('/events');
+// Fetches all upcoming events sorted by date ascending, supporting request cancellation.
+export async function fetchEvents(signal) {
+  const { data } = await apiClient.get('/events', { signal });
   return data.events;
 }
 
-// Searches upcoming events with optional filter query parameters.
-export async function searchEvents(filters) {
+// Searches upcoming events with optional filter query parameters and abort support.
+export async function searchEvents(filters, signal) {
   const params = {};
   for (const [key, value] of Object.entries(filters)) {
     if (value !== '' && value !== undefined && value !== null) {
       params[key] = value;
     }
   }
-  const { data } = await apiClient.get('/events/search', { params });
+  const { data } = await apiClient.get('/events/search', { params, signal });
   return data.events;
 }
 
