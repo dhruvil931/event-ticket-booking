@@ -24,7 +24,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
-  const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
 
   const loadFeatured = async () => {
     setLoading(true);
@@ -54,14 +54,10 @@ export default function HomePage() {
   const handleConfirm = async (eventId, tickets) => {
     setBookingBusy(true);
     try {
-      await bookTicketsRequest(eventId, tickets);
-      setBookingSuccess(true);
-      setTimeout(async () => {
-        toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
-        setBookingSuccess(false);
-        setSelectedEvent(null);
-        await loadFeatured();
-      }, 600);
+      const booking = await bookTicketsRequest(eventId, tickets);
+      toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
+      setConfirmedBooking(booking);
+      await loadFeatured();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Booking failed'));
     } finally {
@@ -133,7 +129,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setBookingSuccess(false); }} onConfirm={handleConfirm} isSubmitting={bookingBusy} isSuccess={bookingSuccess} />
+      <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setConfirmedBooking(null); }} onConfirm={handleConfirm} isSubmitting={bookingBusy} isSuccess={Boolean(confirmedBooking)} confirmedBooking={confirmedBooking} />
     </main>
   );
 }

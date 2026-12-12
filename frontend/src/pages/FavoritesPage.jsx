@@ -15,19 +15,15 @@ export default function FavoritesPage() {
   const { favoriteEvents, loadingFavorites, loadFavorites, toggleFavorite } = useFavorites();
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
-  const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
 
   const handleConfirmBooking = async (eventId, tickets) => {
     setBookingBusy(true);
     try {
-      await bookTicketsRequest(eventId, tickets);
-      setBookingSuccess(true);
-      setTimeout(async () => {
-        toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
-        setBookingSuccess(false);
-        setSelectedEvent(null);
-        await loadFavorites();
-      }, 600);
+      const booking = await bookTicketsRequest(eventId, tickets);
+      toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
+      setConfirmedBooking(booking);
+      await loadFavorites();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Booking failed'));
     } finally {
@@ -57,7 +53,7 @@ export default function FavoritesPage() {
         </div>
       )}
 
-      <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setBookingSuccess(false); }} onConfirm={handleConfirmBooking} isSubmitting={bookingBusy} isSuccess={bookingSuccess} />
+      <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setConfirmedBooking(null); }} onConfirm={handleConfirmBooking} isSubmitting={bookingBusy} isSuccess={Boolean(confirmedBooking)} confirmedBooking={confirmedBooking} />
     </main>
   );
 }
