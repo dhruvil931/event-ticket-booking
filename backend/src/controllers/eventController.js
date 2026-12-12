@@ -1,5 +1,6 @@
 import {
   createEvent,
+  findEventOrThrow,
   listUpcomingEvents,
   searchEvents,
   updateEvent,
@@ -33,6 +34,17 @@ export function search(req, res, next) {
   try {
     const events = searchEvents(req.app.locals.db, req.query);
     res.status(200).json({ events });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// Handles GET /api/events/:id to return a single event by ID.
+export function getById(req, res, next) {
+  try {
+    const eventId = parsePositiveId(req.params.id, 'event ID');
+    const event = findEventOrThrow(req.app.locals.db, eventId);
+    res.status(200).json({ event });
   } catch (err) {
     next(err);
   }

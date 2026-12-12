@@ -6,6 +6,12 @@ export async function fetchEvents(signal) {
   return data.events;
 }
 
+// Fetches a single event by ID, supporting request cancellation.
+export async function fetchEventById(id, signal) {
+  const { data } = await apiClient.get(`/events/${id}`, { signal });
+  return data.event;
+}
+
 // Searches upcoming events with optional filter query parameters and abort support.
 export async function searchEvents(filters, signal) {
   const params = {};
