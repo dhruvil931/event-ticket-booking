@@ -1,21 +1,139 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
-import Button from '../components/Button.jsx';
+import { ArrowRight, CheckCircle2, Music, Search, ShieldCheck, Ticket, Trophy, Theater, Mic2 } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { fetchEvents } from '../api/eventsApi.js';
+import { bookTicketsRequest } from '../api/bookingsApi.js';
+import { CATEGORY_STYLES, getErrorMessage } from '../utils/formatters.js';
+import { useCountUp } from '../hooks/useCountUp.js';
+import Hero3D from '../components/Hero3D.jsx';
+import EventCard from '../components/EventCard.jsx';
+import EventSkeletonGrid from '../components/EventSkeletonGrid.jsx';
+import BookingModal from '../components/BookingModal.jsx';
 
-// Displays the landing home page shell (expanded with 3D hero and featured events in Step 3).
+const CATEGORY_TILES = [
+  { key: 'concert', icon: Music, desc: 'Live tours, arenas & rooftop sets' },
+  { key: 'conference', icon: Mic2, desc: 'Tech talks, workshops & summits' },
+  { key: 'sports', icon: Trophy, desc: 'Derbies, finals & championship cups' },
+  { key: 'theatre', icon: Theater, desc: 'Stage plays, musicals & improv' },
+];
+
+// Displays the landing page with 3D hero, trending events, category tiles, stats, and steps.
 export default function HomePage() {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [bookingBusy, setBookingBusy] = useState(false);
+  const [bookingSuccess, setBookingSuccess] = useState(false);
+
+  const loadFeatured = async () => {
+    setLoading(true);
+    try {
+      setEvents(await fetchEvents());
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Failed to load featured events'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadFeatured();
+  }, []);
+
+  const featured = [...events]
+    .filter((e) => e.seats_available > 0)
+    .sort((a, b) => a.seats_available - b.seats_available)
+    .slice(0, 3);
+
+  const ticketsBooked = events.reduce((s, e) => s + Math.max(0, e.total_seats - e.seats_available), 0);
+  const countEvents = useCountUp(events.length);
+  const countBooked = useCountUp(ticketsBooked);
+  const countUsers = useCountUp(Math.max(12, Math.round(ticketsBooked * 0.6)));
+
+  const handleConfirm = async (eventId, tickets) => {
+    setBookingBusy(true);
+    try {
+      await bookTicketsRequest(eventId, tickets);
+      setBookingSuccess(true);
+      setTimeout(async () => {
+        toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
+        setBookingSuccess(false);
+        setSelectedEvent(null);
+        await loadFeatured();
+      }, 600);
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Booking failed'));
+    } finally {
+      setBookingBusy(false);
+    }
+  };
+
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-white space-y-4">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10">
-          <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" /> StagePass Home
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold">Discover unforgettable live events</h1>
-        <p className="text-slate-300 text-sm max-w-xl">
-          Jump into upcoming concerts, conferences, sports, and theatre shows.
-        </p>
-        <Link to="/events"><Button>Browse All Events</Button></Link>
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+      <Hero3D />
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-extrabold">Trending &amp; Filling Fast</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Events with the fewest seats remaining.</p>
+          </div>
+          <Link to="/events" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            View all <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        {loading ? <EventSkeletonGrid /> : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featured.map((ev, idx) => <EventCard key={ev.id} event={ev} index={idx} onBook={setSelectedEvent} />)}
+          </div>
+        )}
       </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-extrabold">Browse by Category</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {CATEGORY_TILES.map(({ key, icon: Icon, desc }) => {
+            const style = CATEGORY_STYLES[key];
+            return (
+              <Link key={key} to={`/events?category=${key}`}
+                className={`rounded-2xl p-6 text-white bg-gradient-to-br ${style.gradient} shadow-md hover:-translate-y-1 transition-transform duration-150 space-y-2`}>
+                <Icon className="w-7 h-7" />
+                <h3 className="text-lg font-extrabold">{style.label}</h3>
+                <p className="text-xs text-white/85">{desc}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {[
+          { label: 'Upcoming Events', val: countEvents },
+          { label: 'Tickets Booked', val: countBooked },
+          { label: 'Happy Attendees', val: countUsers },
+        ].map((stat) => (
+          <div key={stat.label} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
+            <p className="text-3xl font-extrabold bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">{stat.val}</p>
+            <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">{stat.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { icon: Search, title: '1. Search', text: 'Filter upcoming events by venue, category, date, or price.' },
+          { icon: ShieldCheck, title: '2. Book', text: 'Reserve seats atomically in one transaction with zero overselling.' },
+          { icon: CheckCircle2, title: '3. Get Your Ticket', text: 'Download your QR pass or add the event straight to your calendar.' },
+        ].map(({ icon: Icon, title, text }) => (
+          <div key={title} className="flex items-start gap-3.5">
+            <div className="p-2.5 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0"><Icon className="w-5 h-5" /></div>
+            <div><h3 className="font-bold">{title}</h3><p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{text}</p></div>
+          </div>
+        ))}
+      </section>
+
+      <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setBookingSuccess(false); }} onConfirm={handleConfirm} isSubmitting={bookingBusy} isSuccess={bookingSuccess} />
     </main>
   );
 }

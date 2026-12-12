@@ -31,18 +31,18 @@ describe('BookingModal', () => {
 
     expect(decreaseBtn).toBeDisabled();
     expect(increaseBtn).toBeEnabled();
-    expect(screen.getByText('$50.00')).toBeInTheDocument();
+    expect(screen.getByText('₹50.00')).toBeInTheDocument();
 
     await user.click(increaseBtn);
     await user.click(increaseBtn);
 
     expect(screen.getByTestId('ticket-count')).toHaveTextContent('3');
-    expect(screen.getByText('$150.00')).toBeInTheDocument();
+    expect(screen.getByText('₹150.00')).toBeInTheDocument();
     expect(increaseBtn).toBeDisabled();
 
     await user.click(decreaseBtn);
     expect(screen.getByTestId('ticket-count')).toHaveTextContent('2');
-    expect(screen.getByText('$100.00')).toBeInTheDocument();
+    expect(screen.getByText('₹100.00')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /confirm booking/i }));
     expect(onConfirm).toHaveBeenCalledWith(5, 2);

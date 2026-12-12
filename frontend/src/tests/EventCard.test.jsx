@@ -1,3 +1,4 @@
+import { MemoryRouter } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
@@ -23,7 +24,11 @@ describe('EventCard', () => {
     const user = userEvent.setup();
     const onBook = vi.fn();
 
-    render(<EventCard event={baseEvent} onBook={onBook} />);
+    render(
+      <MemoryRouter>
+        <EventCard event={baseEvent} onBook={onBook} />
+      </MemoryRouter>
+    );
 
     expect(screen.getByText('Midnight Jazz Night')).toBeInTheDocument();
     expect(screen.getByText('Blue Note Hall')).toBeInTheDocument();
@@ -36,14 +41,22 @@ describe('EventCard', () => {
   });
 
   test('disables Book button and shows "Sold out" when seats_available is 0', () => {
-    render(<EventCard event={{ ...baseEvent, seats_available: 0 }} onBook={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <EventCard event={{ ...baseEvent, seats_available: 0 }} onBook={vi.fn()} />
+      </MemoryRouter>
+    );
 
     const button = screen.getByRole('button', { name: /sold out/i });
     expect(button).toBeDisabled();
   });
 
   test('disables Book button and shows "Started" when event date_time is in the past', () => {
-    render(<EventCard event={{ ...baseEvent, date_time: pastIso }} onBook={vi.fn()} />);
+    render(
+      <MemoryRouter>
+        <EventCard event={{ ...baseEvent, date_time: pastIso }} onBook={vi.fn()} />
+      </MemoryRouter>
+    );
 
     const button = screen.getByRole('button', { name: /started/i });
     expect(button).toBeDisabled();

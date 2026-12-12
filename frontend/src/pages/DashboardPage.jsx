@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { fetchEvents, searchEvents } from '../api/eventsApi.js';
@@ -17,8 +18,13 @@ const PAGE_SIZE = 9;
 
 // Displays the hero search banner, debounced filter bar, paginated event grid, and booking modal.
 export default function DashboardPage() {
+  const [searchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [filters, setFilters] = useState(() => ({
+    ...EMPTY_FILTERS,
+    name: searchParams.get('name') || '',
+    category: searchParams.get('category') || '',
+  }));
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState(null);
