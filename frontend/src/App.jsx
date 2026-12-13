@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AdminRoute from './components/AdminRoute.jsx';
+import ScrollProgressBar from './components/ScrollProgressBar.jsx';
 import Skeleton from './components/Skeleton.jsx';
 
 const Navbar = lazy(() => import('./components/Navbar.jsx'));
@@ -38,6 +39,7 @@ function AuthenticatedLayout({ children }) {
   const { pathname } = useLocation();
   return (
     <div className="min-h-screen pb-20 md:pb-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <ScrollProgressBar />
       <Navbar />
       <div key={pathname} className="animate-page-3d">
         {children}

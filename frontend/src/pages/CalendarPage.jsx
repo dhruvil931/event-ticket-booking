@@ -7,6 +7,7 @@ import { getErrorMessage } from '../utils/formatters.js';
 import CalendarDayPanel from '../components/CalendarDayPanel.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import Button from '../components/Button.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 import Skeleton from '../components/Skeleton.jsx';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -92,7 +93,7 @@ export default function CalendarPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <section className="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <ScrollReveal variant="up" className="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
           <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-400 pb-2">
             {WEEKDAYS.map((d) => <div key={d}>{d}</div>)}
           </div>
@@ -117,9 +118,11 @@ export default function CalendarPage() {
               })}
             </div>
           )}
-        </section>
+        </ScrollReveal>
 
-        <CalendarDayPanel selectedDay={selectedDay} events={eventsByDay[selectedDay] || []} onBook={setSelectedEvent} />
+        <ScrollReveal variant="left" delay={70}>
+          <CalendarDayPanel selectedDay={selectedDay} events={eventsByDay[selectedDay] || []} onBook={setSelectedEvent} />
+        </ScrollReveal>
       </div>
 
       <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setConfirmedBooking(null); }} onConfirm={handleConfirm} isSubmitting={bookingBusy} isSuccess={Boolean(confirmedBooking)} confirmedBooking={confirmedBooking} />

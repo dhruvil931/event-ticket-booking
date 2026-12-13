@@ -4,23 +4,14 @@ import { ArrowLeft, Calendar, Clock, Heart, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { fetchEventById, searchEvents } from '../api/eventsApi.js';
 import { bookTicketsRequest } from '../api/bookingsApi.js';
-import { CATEGORY_STYLES, formatEventDate, getErrorMessage } from '../utils/formatters.js';
+import { CATEGORY_STYLES, formatCountdown, formatEventDate, getErrorMessage } from '../utils/formatters.js';
 import { useFavorites } from '../hooks/useFavorites.js';
 import Badge from '../components/Badge.jsx';
 import Button from '../components/Button.jsx';
 import EventCard from '../components/EventCard.jsx';
 import EventBookingPanel from '../components/EventBookingPanel.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 import Skeleton from '../components/Skeleton.jsx';
-
-// Formats remaining time until an event as "Xd Yh Zm", updated minute-by-minute.
-function formatCountdown(isoString, nowMs) {
-  const diffMs = new Date(isoString).getTime() - nowMs;
-  if (diffMs <= 0) return 'Event has started';
-  const totalMins = Math.floor(diffMs / 60000);
-  const days = Math.floor(totalMins / 1440);
-  const hours = Math.floor((totalMins % 1440) / 60);
-  return `Starts in ${days}d ${hours}h ${totalMins % 60}m`;
-}
 
 // Displays full event details, minute countdown, sticky booking panel, and related events.
 export default function EventDetailsPage() {
@@ -99,8 +90,10 @@ export default function EventDetailsPage() {
         <ArrowLeft className="w-4 h-4" /> Back to Events
       </Link>
 
-      <section className={`rounded-2xl bg-gradient-to-r ${style.gradient} p-7 sm:p-10 text-white shadow-xl flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
-        <div className="space-y-3">
+      <section className={`relative overflow-hidden rounded-2xl bg-gradient-to-r ${style.gradient} p-7 sm:p-10 min-h-[240px] text-white shadow-xl flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
+        <img src={style.image} alt={style.label} className="animate-ken-burns absolute inset-0 w-full h-full object-cover object-center" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/40" />
+        <div className="relative z-10 space-y-3">
           <div className="flex items-center gap-2"><Badge variant="glass">{style.label}</Badge><span className="text-xs font-mono opacity-85">{event.code}</span></div>
           <h1 className="text-3xl sm:text-4xl font-extrabold">{event.name}</h1>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
@@ -110,17 +103,22 @@ export default function EventDetailsPage() {
           </div>
         </div>
         <button type="button" aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'} onClick={() => toggleFavorite(event.id)}
-          className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950/30 hover:bg-slate-950/45 text-sm font-semibold active:scale-95 transition-transform duration-150">
+          className="relative z-10 self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950/45 hover:bg-slate-950/65 border border-white/20 text-sm font-semibold active:scale-95 transition-transform duration-150">
           <Heart className={`w-4 h-4 ${isFav ? 'fill-rose-400 text-rose-400' : 'text-white'}`} /> {isFav ? 'Saved' : 'Save'}
         </button>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-5 shadow-sm">
-          <h2 className="text-xl font-bold">Availability &amp; Venue Info</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Live {style.label.toLowerCase()} hosted at <span className="font-semibold">{event.venue}</span>. Tickets include instant confirmation and QR check-in.
-          </p>
+        <ScrollReveal variant="up" className="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-5 shadow-sm">
+          <div className="flex flex-col sm:flex-row gap-5 items-start">
+            <img src="/images/venue-arena.jpg" alt={event.venue} loading="lazy" className="w-full sm:w-44 h-28 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-800" />
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold">Availability &amp; Venue Info</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Live {style.label.toLowerCase()} hosted at <span className="font-semibold">{event.venue}</span>. Tickets include instant confirmation and QR check-in.
+              </p>
+            </div>
+          </div>
           <div className="space-y-2">
             <div className="flex justify-between text-sm font-medium">
               <span>{event.seats_available} of {event.total_seats} seats remaining</span>
@@ -130,18 +128,20 @@ export default function EventDetailsPage() {
               <div style={{ transform: `scaleX(${ratio})` }} className="h-full w-full origin-left transition-transform duration-200 bg-indigo-600 rounded-full" />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <EventBookingPanel event={event} tickets={tickets} onTicketsChange={setTickets} canBook={!hasStarted && !isSoldOut} hasStarted={hasStarted} isSoldOut={isSoldOut} bookingBusy={bookingBusy} onBook={handleBook} />
+        <ScrollReveal variant="left" delay={70}>
+          <EventBookingPanel event={event} tickets={tickets} onTicketsChange={setTickets} canBook={!hasStarted && !isSoldOut} hasStarted={hasStarted} isSoldOut={isSoldOut} bookingBusy={bookingBusy} onBook={handleBook} />
+        </ScrollReveal>
       </div>
 
       {related.length > 0 && (
-        <section className="space-y-4">
+        <ScrollReveal variant="up" className="space-y-4">
           <h2 className="text-2xl font-extrabold">More {style.label} Events</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {related.map((item, idx) => <EventCard key={item.id} event={item} index={idx} isFavorited={favoriteIds.has(item.id)} onToggleFavorite={toggleFavorite} onBook={() => navigate(`/events/${item.id}`)} />)}
           </div>
-        </section>
+        </ScrollReveal>
       )}
     </main>
   );

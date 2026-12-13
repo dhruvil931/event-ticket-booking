@@ -23,7 +23,13 @@ export default function TicketFlipCard({ booking, index = 0, onCancelClick }) {
             !isConfirmed ? 'opacity-75 grayscale-[35%]' : ''
           }`}
         >
-          <div className={`w-full h-2 sm:w-2.5 sm:h-auto bg-gradient-to-b ${style.gradient} shrink-0`} />
+          <div className={`relative w-full h-24 sm:w-32 sm:h-auto bg-gradient-to-b ${style.gradient} shrink-0 overflow-hidden`}>
+            <img src={style.image} alt={style.label} loading="lazy" className="w-full h-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
+            <span className="absolute bottom-2 left-2.5 text-[10px] font-bold uppercase tracking-wider text-white/95 bg-slate-950/55 px-2 py-0.5 rounded-md">
+              {style.label}
+            </span>
+          </div>
           <div className="p-5 flex-1 space-y-2.5">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h2 className="text-lg font-bold">{booking.event_name}</h2>

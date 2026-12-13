@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Ticket, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Ticket } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getErrorMessage } from '../utils/formatters.js';
@@ -83,20 +83,23 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-slate-50 dark:bg-slate-950">
-      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-800 text-white">
-        <div className="flex items-center gap-3 font-extrabold text-2xl">
-          <span className="p-2.5 rounded-2xl bg-white/15"><Ticket className="w-6 h-6" /></span>
+      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-slate-950 text-white">
+        <img src="/images/login-stage.jpg" alt="Evening festival pavilion stage with lights" className="animate-ken-burns absolute inset-0 w-full h-full object-cover object-center" />
+        <div aria-hidden="true" style={{ background: 'radial-gradient(circle at 30% 30%, rgba(251,191,36,0.16) 0%, transparent 55%)' }} className="animate-spotlight pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-indigo-950/75 to-slate-950/70" />
+        <div className="relative z-10 flex items-center gap-3 font-extrabold text-2xl">
+          <span className="p-2.5 rounded-2xl bg-white/15 border border-white/15"><Ticket className="w-6 h-6 text-amber-300" /></span>
           StagePass
         </div>
         <div className="space-y-4 max-w-md relative z-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15">
-            <Sparkles className="w-3.5 h-3.5" /> Live Events & Passes
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/15">
+            <span className="relative flex h-2 w-2"><span className="animate-live-ping absolute inline-flex h-full w-full rounded-full bg-amber-400" /><span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" /></span>
+            Live Events & Passes
           </span>
           <h1 className="text-4xl font-extrabold leading-tight">Book unforgettable live experiences in seconds.</h1>
-          <p className="text-indigo-100 leading-relaxed">Concerts, tech summits, stadium finals, and theatre — real-time seats with instant confirmation.</p>
+          <p className="text-slate-200 leading-relaxed">Concerts, tech summits, stadium finals, and theatre — real-time seats with instant confirmation.</p>
         </div>
-        <Ticket aria-hidden="true" className="w-28 h-28 text-white/15 absolute right-12 bottom-16 animate-float" />
-        <p className="text-xs text-indigo-200">StagePass Ticketing Platform</p>
+        <p className="relative z-10 text-xs text-slate-300">StagePass Ticketing Platform</p>
       </div>
 
       <div className="flex items-center justify-center p-6 sm:p-10">
@@ -109,9 +112,7 @@ export default function LoginPage() {
           </div>
 
           <form noValidate onSubmit={handleSubmit} className="space-y-4">
-            {isRegister && (
-              <FloatingField id="name" label="Full Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={errors.name} />
-            )}
+            {isRegister && <FloatingField id="name" label="Full Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={errors.name} />}
             <FloatingField id="email" label="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors.email} />
             <FloatingField
               id="password"
@@ -127,9 +128,7 @@ export default function LoginPage() {
                 </button>
               }
             />
-            <Button type="submit" loading={submitting} className="w-full">
-              {submitting ? 'Please wait...' : isRegister ? 'Register' : 'Sign in'}
-            </Button>
+            <Button type="submit" loading={submitting} className="w-full">{submitting ? 'Please wait...' : isRegister ? 'Register' : 'Sign in'}</Button>
           </form>
 
           <div className="text-center pt-2 border-t border-slate-100 dark:border-slate-800">

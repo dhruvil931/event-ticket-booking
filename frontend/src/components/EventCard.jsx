@@ -28,8 +28,14 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
       style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
       className="animate-fade-up rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-transform duration-150 ease-out flex flex-col"
     >
-      <Link to={`/events/${event.id}`} className={`relative overflow-hidden bg-gradient-to-br ${style.gradient} p-5 min-h-[128px] text-white flex flex-col justify-between gap-3`}>
-        <div aria-hidden="true" style={{ background: 'radial-gradient(circle at top right, rgba(255,255,255,0.22) 0%, transparent 60%)' }} className="pointer-events-none absolute inset-0" />
+      <Link to={`/events/${event.id}`} className={`group/img relative overflow-hidden bg-gradient-to-br ${style.gradient} p-5 min-h-[144px] text-white flex flex-col justify-between gap-3`}>
+        <img
+          src={style.image}
+          alt={style.label}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-slate-950/35" />
         <div className="relative z-10 flex items-center justify-between gap-2">
           <Badge variant="glass"><CategoryIcon className="w-3 h-3" />{style.label}</Badge>
           <div className="flex items-center gap-2">

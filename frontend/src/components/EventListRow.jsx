@@ -21,17 +21,28 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
       style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
       className="animate-fade-up rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-transform duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
-      <div className="space-y-2 flex-1 min-w-0">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <Badge variant={event.category}>{style.label}</Badge>
-          <Link to={`/events/${event.id}`} className="text-lg font-bold hover:text-indigo-600 dark:hover:text-indigo-400 truncate">
-            {event.name}
-          </Link>
-        </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
-          <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.venue}</span>
-          <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{formatEventDate(event.date_time)}</span>
-          <span className="inline-flex items-center gap-1.5"><Ticket className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.seats_available} left</span>
+      <div className="flex items-center gap-4 flex-1 min-w-0">
+        <Link to={`/events/${event.id}`} className="hidden sm:block w-28 h-20 rounded-xl overflow-hidden shrink-0 bg-slate-900 relative group/thumb">
+          <img
+            src={style.image}
+            alt={style.label}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
+        </Link>
+        <div className="space-y-2 flex-1 min-w-0">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <Badge variant={event.category}>{style.label}</Badge>
+            <Link to={`/events/${event.id}`} className="text-lg font-bold hover:text-indigo-600 dark:hover:text-indigo-400 truncate">
+              {event.name}
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.venue}</span>
+            <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{formatEventDate(event.date_time)}</span>
+            <span className="inline-flex items-center gap-1.5"><Ticket className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.seats_available} left</span>
+          </div>
         </div>
       </div>
 

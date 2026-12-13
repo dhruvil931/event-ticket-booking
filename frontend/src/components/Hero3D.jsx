@@ -18,7 +18,12 @@ export default function Hero3D({ stats }) {
       <img
         src="/images/hero-event.jpg"
         alt="Guests gathered at an evening waterfront live event"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="animate-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        style={{ background: 'radial-gradient(circle at 25% 25%, rgba(251,191,36,0.16) 0%, transparent 55%)' }}
+        className="animate-spotlight pointer-events-none absolute inset-0"
       />
       <div
         aria-hidden="true"
@@ -27,8 +32,11 @@ export default function Hero3D({ stats }) {
 
       {/* Upper Text Overlay */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 text-center space-y-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/55 border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-100">
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
+        <div className="animate-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/55 border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-100">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-live-ping absolute inline-flex h-full w-full rounded-full bg-amber-400" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+          </span>
           <span>StagePass Live Experiences</span>
         </div>
 
@@ -85,7 +93,7 @@ export default function Hero3D({ stats }) {
             to="/calendar"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors duration-150"
           >
-            <Calendar className="w-4 h-4 text-amber-300" />
+            <Calendar className="w-4 h-4 text-amber-300 animate-float-gentle" />
             <span>View Event Calendar</span>
           </Link>
         </div>

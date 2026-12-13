@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Ticket } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { formatPrice } from '../utils/formatters.js';
+import { CATEGORY_STYLES, formatPrice } from '../utils/formatters.js';
 import Modal from './Modal.jsx';
 import Button from './Button.jsx';
 
@@ -36,6 +36,7 @@ export default function BookingModal({
 
   const maxSeats = Math.max(1, event.seats_available);
   const totalPrice = Number(event.price) * tickets;
+  const style = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.concert;
 
   return (
     <Modal isOpen={isOpen} onClose={isSubmitting ? undefined : onClose} subtitle="Reserve Tickets" title={event.name}>
@@ -76,7 +77,17 @@ export default function BookingModal({
         </div>
       ) : (
         <div className="space-y-5">
-          <p className="text-sm text-slate-500 dark:text-slate-400 -mt-2">{event.venue}</p>
+          <div className="flex items-center gap-3 -mt-2">
+            <img
+              src={style.image}
+              alt={style.label}
+              className="w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-700"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200 truncate">{event.venue}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{style.label} · {formatPrice(event.price)} / ticket</p>
+            </div>
+          </div>
           <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 flex items-center justify-between">
             <div>
               <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Tickets</span>

@@ -6,8 +6,11 @@ import Button from '../components/Button.jsx';
 export default function NotFoundPage() {
   return (
     <main className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-5">
-      <div className="p-5 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 animate-float">
-        <Ticket className="w-12 h-12 text-indigo-600 dark:text-indigo-400" />
+      <div className="relative w-72 h-40 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800">
+        <img src="/images/venue-arena.jpg" alt="Empty arena stage" className="w-full h-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-slate-950/55 flex items-center justify-center">
+          <Ticket className="w-12 h-12 text-amber-300 animate-float" />
+        </div>
       </div>
       <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white">
         404 — Ticket Not Found

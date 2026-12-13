@@ -9,6 +9,7 @@ import EventCard from '../components/EventCard.jsx';
 import EventSkeletonGrid from '../components/EventSkeletonGrid.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import Button from '../components/Button.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 
 // Displays the signed-in user's favorited events with instant un-heart and booking actions.
 export default function FavoritesPage() {
@@ -48,7 +49,9 @@ export default function FavoritesPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {favoriteEvents.map((ev, idx) => (
-            <EventCard key={ev.id} event={ev} index={idx} isFavorited={true} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+            <ScrollReveal key={ev.id} variant="up" delay={(idx % 3) * 60}>
+              <EventCard event={ev} index={idx} isFavorited={true} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+            </ScrollReveal>
           ))}
         </div>
       )}

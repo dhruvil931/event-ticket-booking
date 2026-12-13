@@ -7,6 +7,7 @@ import { getErrorMessage } from '../utils/formatters.js';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import TicketFlipCard from '../components/TicketFlipCard.jsx';
 import Button from '../components/Button.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 import Skeleton from '../components/Skeleton.jsx';
 
 const TABS = ['upcoming', 'past', 'cancelled'];
@@ -87,7 +88,9 @@ export default function MyBookingsPage() {
       ) : (
         <div className="space-y-5">
           {visible.map((b, idx) => (
-            <TicketFlipCard key={b.id} booking={b} index={idx} onCancelClick={setTargetBooking} />
+            <ScrollReveal key={b.id} variant="up" delay={Math.min(idx * 50, 150)}>
+              <TicketFlipCard booking={b} index={idx} onCancelClick={setTargetBooking} />
+            </ScrollReveal>
           ))}
         </div>
       )}

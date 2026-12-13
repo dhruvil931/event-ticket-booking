@@ -3,7 +3,7 @@ import { Armchair, ListChecks, Pencil, Plus, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { fetchEvents, createEventRequest, updateEventRequest, deleteEventRequest, addSeatsRequest } from '../api/eventsApi.js';
 import { fetchAdminStats } from '../api/adminApi.js';
-import { formatEventDate, formatPrice, getErrorMessage } from '../utils/formatters.js';
+import { CATEGORY_STYLES, formatEventDate, formatPrice, getErrorMessage } from '../utils/formatters.js';
 import AdminStats from '../components/AdminStats.jsx';
 import AdminCharts from '../components/AdminCharts.jsx';
 import EventBookingsModal from '../components/EventBookingsModal.jsx';
@@ -11,6 +11,7 @@ import EventFormModal from '../components/EventFormModal.jsx';
 import AddSeatsModal from '../components/AddSeatsModal.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import Button from '../components/Button.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 import Skeleton from '../components/Skeleton.jsx';
 
 // Displays the admin analytics cards, charts, events table, and per-event bookings modal.
@@ -86,10 +87,10 @@ export default function AdminPage() {
         <Button onClick={() => { setEditingEvent(null); setFormOpen(true); }}><Plus className="w-4 h-4" /> New Event</Button>
       </div>
 
-      <AdminStats summary={stats.summary} />
-      <AdminCharts bookingsByCategory={stats.bookingsByCategory} revenueByEvent={stats.revenueByEvent} />
+      <ScrollReveal variant="up"><AdminStats summary={stats.summary} /></ScrollReveal>
+      <ScrollReveal variant="up" delay={60}><AdminCharts bookingsByCategory={stats.bookingsByCategory} revenueByEvent={stats.revenueByEvent} /></ScrollReveal>
 
-      <div className="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-x-auto">
+      <ScrollReveal variant="up" delay={100} className="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400">
             <tr><th className="px-4 py-3">Event</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Price</th><th className="px-4 py-3">Seats</th><th className="px-4 py-3 text-right">Actions</th></tr>
@@ -97,7 +98,20 @@ export default function AdminPage() {
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {loading ? <tr><td colSpan="5" className="p-4"><Skeleton className="h-24 rounded-xl" /></td></tr> : events.map((ev) => (
               <tr key={ev.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                <td className="px-4 py-3"><div className="font-semibold">{ev.name}</div><div className="text-xs text-slate-500">{ev.code} · {ev.venue}</div></td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={(CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.concert).image}
+                      alt={ev.category}
+                      loading="lazy"
+                      className="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-200 dark:bg-slate-800"
+                    />
+                    <div>
+                      <div className="font-semibold">{ev.name}</div>
+                      <div className="text-xs text-slate-500">{ev.code} · {ev.venue}</div>
+                    </div>
+                  </div>
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap">{formatEventDate(ev.date_time)}</td>
                 <td className="px-4 py-3 font-medium">{formatPrice(ev.price)}</td>
                 <td className="px-4 py-3">{ev.seats_available} / {ev.total_seats}</td>
@@ -111,7 +125,7 @@ export default function AdminPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollReveal>
 
       <EventBookingsModal event={bookingsEvent} bookings={stats.bookings} onClose={() => setBookingsEvent(null)} />
       <EventFormModal isOpen={formOpen} initialEvent={editingEvent} isSubmitting={busy} onClose={() => setFormOpen(false)} onSave={handleSaveEvent} />

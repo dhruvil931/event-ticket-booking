@@ -1,20 +1,24 @@
-// Category accent gradients and labels matching the design system palette.
+// Category accent gradients, labels, and stock photography paths matching the design system palette.
 export const CATEGORY_STYLES = {
   concert: {
     label: 'Concert',
     gradient: 'from-indigo-700 to-indigo-500',
+    image: '/images/cat-concert.jpg',
   },
   conference: {
     label: 'Conference',
     gradient: 'from-sky-700 to-blue-600',
+    image: '/images/cat-conference.jpg',
   },
   sports: {
     label: 'Sports',
     gradient: 'from-emerald-700 to-teal-600',
+    image: '/images/cat-sports.jpg',
   },
   theatre: {
     label: 'Theatre',
     gradient: 'from-rose-700 to-red-800',
+    image: '/images/cat-theatre.jpg',
   },
 };
 
@@ -49,6 +53,16 @@ export function getEventTimingHint(isoString) {
   if (diffHours > 0 && diffHours <= 24) return 'Starts today';
   if (diffHours > 24 && diffHours <= 48) return 'Starts tomorrow';
   return null;
+}
+
+// Formats remaining time until an event as "Xd Yh Zm", updated minute-by-minute.
+export function formatCountdown(isoString, nowMs) {
+  const diffMs = new Date(isoString).getTime() - nowMs;
+  if (diffMs <= 0) return 'Event has started';
+  const totalMins = Math.floor(diffMs / 60000);
+  const days = Math.floor(totalMins / 1440);
+  const hours = Math.floor((totalMins % 1440) / 60);
+  return `Starts in ${days}d ${hours}h ${totalMins % 60}m`;
 }
 
 // Extracts the clearest human-readable error message from an Axios error.

@@ -13,6 +13,7 @@ import EventSkeletonGrid from '../components/EventSkeletonGrid.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import Button from '../components/Button.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 
 const EMPTY_FILTERS = { name: '', venue: '', category: '', dateFrom: '', dateTo: '', minPrice: '', maxPrice: '' };
 const PAGE_SIZE = 9;
@@ -83,10 +84,18 @@ export default function DashboardPage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div>
-        <h1 className="text-3xl font-extrabold">Explore Events</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Filter, sort, and save your favorite live shows.</p>
-      </div>
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 p-6 sm:p-7 text-white shadow-md">
+        <img
+          src="/images/venue-arena.jpg"
+          alt="Modern concert arena interior"
+          className="animate-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-indigo-950/60" />
+        <div className="relative z-10">
+          <h1 className="text-3xl font-extrabold">Explore Events</h1>
+          <p className="mt-1 text-sm text-slate-200">Filter, sort, and save your favorite live shows.</p>
+        </div>
+      </section>
 
       <FilterBar filters={filters} resultCount={sortedEvents.length} onChange={setFilters} onClear={() => setFilters(EMPTY_FILTERS)} sort={sort} onSortChange={setSort} viewMode={viewMode} onViewChange={setViewMode} />
 
@@ -102,13 +111,17 @@ export default function DashboardPage() {
           {viewMode === 'grid' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {pagedEvents.map((ev, idx) => (
-                <EventCard key={ev.id} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+                <ScrollReveal key={ev.id} variant="up" delay={(idx % 3) * 60}>
+                  <EventCard event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+                </ScrollReveal>
               ))}
             </div>
           ) : (
             <div className="space-y-3">
               {pagedEvents.map((ev, idx) => (
-                <EventListRow key={ev.id} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+                <ScrollReveal key={ev.id} variant="up" delay={Math.min(idx * 40, 160)}>
+                  <EventListRow event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
+                </ScrollReveal>
               ))}
             </div>
           )}
