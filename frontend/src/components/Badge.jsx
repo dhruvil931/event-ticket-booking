@@ -9,11 +9,11 @@ const BADGE_VARIANTS = {
   glass: 'bg-white/15 text-white border-white/25',
 };
 
-// Displays a themed status or category pill badge with accessible high contrast.
-export default function Badge({ children, variant = 'neutral', pulse = false, className = '' }) {
+// Displays a themed status or category pill badge with CSS-token opacity timing.
+export default function Badge({ children, variant = 'neutral', className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-opacity duration-100 ${BADGE_VARIANTS[variant] || BADGE_VARIANTS.neutral} ${pulse ? 'ring-1 ring-[#F59E0B]/40' : ''} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-opacity duration-fast ease-smooth ${BADGE_VARIANTS[variant] || BADGE_VARIANTS.neutral} ${className}`}
     >
       {children}
     </span>

@@ -19,16 +19,9 @@ const SIZES = {
   lg: 'px-5 py-3 text-sm rounded-xl',
 };
 
-// Renders a tactile 3D button with layered lip shadow, 150 ms lift/press transforms, and loader.
+// Renders a tactile 3D button using --dur-fast and --ease-out timing variables.
 export default function Button({
-  children,
-  variant = 'primary',
-  size = 'md',
-  loading = false,
-  disabled = false,
-  type = 'button',
-  className = '',
-  ...props
+  children, variant = 'primary', size = 'md', loading = false, disabled = false, type = 'button', className = '', ...props
 }) {
   const isDisabled = disabled || loading;
   const motionClass = isDisabled
@@ -39,7 +32,7 @@ export default function Button({
     <button
       type={type}
       disabled={isDisabled}
-      className={`group/btn inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-transform duration-100 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${motionClass} ${className}`}
+      className={`group/btn inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-[transform,filter,background-color] duration-fast ease-smooth ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${motionClass} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}

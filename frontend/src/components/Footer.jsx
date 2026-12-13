@@ -21,7 +21,7 @@ export default function Footer() {
         </Link>
         <nav aria-label="Footer links" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold">
           {LINKS.map(({ to, label }) => (
-            <Link key={to} to={to} className="hover:text-[var(--primary)] transition-colors duration-150">
+            <Link key={to} to={to} className="hover:text-[var(--primary)] transition-colors duration-fast ease-smooth">
               {label}
             </Link>
           ))}

@@ -8,7 +8,7 @@ import Button from './Button.jsx';
 
 const CONFETTI_COLORS = ['bg-[#4F46E5]', 'bg-[#7C3AED]', 'bg-[#F59E0B]', 'bg-[#10B981]', 'bg-[#0EA5E9]'];
 
-// Displays a 3D booking stepper modal with ticket drop-in bounce, checkmark SVG, and 1 s confetti.
+// Displays a 3D booking stepper modal with spring ticket drop, checkmark SVG, and 1.8 s confetti.
 export default function BookingModal({
   event, isOpen, onClose, onConfirm, isSubmitting, isSuccess = false, confirmedBooking = null,
 }) {
@@ -20,7 +20,8 @@ export default function BookingModal({
   useEffect(() => {
     if (!isSuccess) return setShowConfetti(false);
     setShowConfetti(true);
-    const timer = setTimeout(() => setShowConfetti(false), 1000);
+    const speed = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--speed')) || 1;
+    const timer = setTimeout(() => setShowConfetti(false), 1800 * speed);
     return () => clearTimeout(timer);
   }, [isSuccess]);
 
@@ -35,7 +36,7 @@ export default function BookingModal({
       {isSuccess ? (
         <div className="relative py-3 text-center space-y-4 overflow-hidden">
           {showConfetti && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36">
               {Array.from({ length: 20 }).map((_, i) => (
                 <span key={i} style={{ left: `${(i * 5) % 95 + 2}%`, '--cx': `${((i % 5) - 2) * 18}px`, '--cr': `${(i * 47) % 360}deg` }}
                   className={`absolute top-0 w-2 h-2 rounded-xs animate-confetti ${CONFETTI_COLORS[i % CONFETTI_COLORS.length]}`} />
@@ -82,13 +83,13 @@ export default function BookingModal({
             <div className="flex items-center gap-3">
               <button type="button" aria-label="Decrease tickets" disabled={tickets <= 1 || isSubmitting}
                 onClick={() => setTickets((prev) => Math.max(1, prev - 1))}
-                className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-150">
+                className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-fast ease-smooth">
                 <Minus className="w-4 h-4" />
               </button>
               <span key={tickets} data-testid="ticket-count" className="font-num w-8 text-center text-lg font-bold inline-block animate-pop">{tickets}</span>
               <button type="button" aria-label="Increase tickets" disabled={tickets >= maxSeats || isSubmitting}
                 onClick={() => setTickets((prev) => Math.min(maxSeats, prev + 1))}
-                className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-150">
+                className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-fast ease-smooth">
                 <Plus className="w-4 h-4" />
               </button>
             </div>

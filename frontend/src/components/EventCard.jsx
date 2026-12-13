@@ -8,9 +8,9 @@ import Button from './Button.jsx';
 
 const CATEGORY_ICONS = { concert: Music, conference: Mic2, sports: Trophy, theatre: Theater };
 
-// Displays an 8-deg cursor-tilting event card with radial glare, CSS gradient header, and amber Book CTA.
+// Displays a 10-deg tilting event card with 8 px lift, CSS gradient banner, and amber CTA.
 function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index = 0 }) {
-  const { ref, tiltHandlers } = useTilt(8);
+  const { ref, tiltHandlers } = useTilt(10);
   const style = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.concert;
   const CategoryIcon = CATEGORY_ICONS[event.category] || Music;
   const hasStarted = new Date(event.date_time).getTime() <= Date.now();
@@ -29,8 +29,8 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
     <article
       ref={ref}
       {...tiltHandlers}
-      style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }}
-      className="tilt-card animate-fade-up relative rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] shadow-soft hover:shadow-medium flex flex-col"
+      style={{ '--i': index }}
+      className="tilt-card animate-fade-up relative rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] shadow-soft hover:shadow-lifted hover:-translate-y-2 flex flex-col"
     >
       <div aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0 z-20" />
 
@@ -44,7 +44,7 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
                 type="button"
                 aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggleFavorite(event.id); }}
-                className="p-1.5 rounded-full bg-slate-950/35 hover:bg-slate-950/55 active:scale-90 transition-transform duration-150"
+                className="p-1.5 rounded-full bg-slate-950/35 hover:bg-slate-950/55 active:scale-90 transition-transform duration-fast ease-smooth"
               >
                 <Heart key={isFavorited ? 'fav' : 'unfav'} className={`w-4 h-4 animate-pop ${isFavorited ? 'fill-rose-400 text-rose-400' : 'text-white'}`} />
               </button>
@@ -82,20 +82,20 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
                 <Ticket className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
                 {isSoldOut ? '0 seats left' : isLowSeats ? `Only ${event.seats_available} seats left!` : `${event.seats_available} of ${totalSeats} seats`}
               </span>
-              {isLowSeats && <Badge variant="warning" pulse>Few left</Badge>}
+              {isLowSeats && <Badge variant="warning">Few left</Badge>}
             </div>
             <div className="h-1.5 w-full rounded-full bg-[var(--border)] overflow-hidden">
-              <div style={{ transform: `scaleX(${ratio})` }} className={`h-full w-full origin-left transition-transform duration-200 rounded-full ${isLowSeats ? 'bg-[var(--accent)]' : 'bg-[var(--primary)]'}`} />
+              <div style={{ transform: `scaleX(${ratio})` }} className={`h-full w-full origin-left transition-transform duration-base ease-smooth rounded-full ${isLowSeats ? 'bg-[var(--accent)]' : 'bg-[var(--primary)]'}`} />
             </div>
           </div>
         </div>
 
         <div className="pt-3 border-t border-dashed border-[var(--border)] flex items-center justify-between gap-3">
           <span className="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--text-muted)]">{event.code}</span>
-            <Button size="sm" variant={isDisabled ? 'secondary' : 'accent'} disabled={isDisabled} onClick={() => onBook(event)}>
+          <Button size="sm" variant={isDisabled ? 'secondary' : 'accent'} disabled={isDisabled} onClick={() => onBook(event)}>
             <Ticket className="w-3.5 h-3.5" />
             <span>{buttonLabel}</span>
-            {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-100" />}
+            {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-fast ease-smooth" />}
           </Button>
         </div>
       </div>

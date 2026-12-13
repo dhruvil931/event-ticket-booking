@@ -5,7 +5,7 @@ import { CATEGORY_STYLES, formatEventDate, formatPrice } from '../utils/formatte
 import Badge from './Badge.jsx';
 import Button from './Button.jsx';
 
-// Displays a compact horizontal event row for Events page list view mode.
+// Displays a compact horizontal event row with CSS-token hover lift and stagger timing.
 function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, index = 0 }) {
   const style = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.concert;
   const hasStarted = new Date(event.date_time).getTime() <= Date.now();
@@ -18,8 +18,8 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
 
   return (
     <article
-      style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }}
-      className="animate-fade-up rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 shadow-soft hover:shadow-medium hover:-translate-y-0.5 transition-transform duration-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      style={{ '--i': index }}
+      className="animate-fade-up rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 shadow-soft hover:shadow-medium hover:-translate-y-2 transition-[transform,box-shadow] duration-card ease-smooth flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <span className={`hidden sm:block w-2.5 h-14 rounded-full bg-gradient-to-b ${style.gradient} shrink-0`} />
@@ -45,7 +45,7 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
             type="button"
             aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
             onClick={() => onToggleFavorite(event.id)}
-            className="p-2 rounded-xl border border-[var(--border)] hover:bg-[var(--surface-2)] active:scale-90 transition-transform duration-150"
+            className="p-2 rounded-xl border border-[var(--border)] hover:bg-[var(--surface-2)] active:scale-90 transition-transform duration-fast ease-smooth"
           >
             <Heart key={isFavorited ? 'fav' : 'unfav'} className={`w-4 h-4 animate-pop ${isFavorited ? 'fill-rose-500 text-rose-500' : 'text-[var(--text-muted)]'}`} />
           </button>
@@ -53,7 +53,7 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
         <Button size="sm" variant={isDisabled ? 'secondary' : 'accent'} disabled={isDisabled} onClick={() => onBook(event)}>
           <Ticket className="w-3.5 h-3.5" />
           <span>{buttonLabel}</span>
-          {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-150" />}
+          {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-fast ease-smooth" />}
         </Button>
       </div>
     </article>

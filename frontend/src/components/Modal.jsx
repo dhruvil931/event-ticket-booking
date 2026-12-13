@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 
 const FOCUSABLE = 'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-// Displays a 3D animated portal dialog with backdrop blur, focus trap, and Esc handling.
+// Displays a 3D spring modal dialog (450 ms) with focus trap, Esc support, and zero blur.
 export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'max-w-md', children }) {
   const panelRef = useRef(null);
 
@@ -59,7 +59,7 @@ export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'ma
                 type="button"
                 aria-label="Close modal"
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-2)] transition-colors duration-150 shrink-0"
+                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-2)] transition-colors duration-fast ease-smooth shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
