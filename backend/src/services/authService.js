@@ -4,7 +4,7 @@ import { AppError } from '../utils/AppError.js';
 import { validateRegisterInput, validateLoginInput } from '../utils/validators.js';
 
 // Removes password_hash so sensitive credentials are never returned to callers.
-function toPublicUser(row) {
+export function toPublicUser(row) {
   return {
     id: row.id,
     name: row.name,

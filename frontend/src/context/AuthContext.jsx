@@ -34,6 +34,12 @@ export function AuthProvider({ children }) {
     return login({ email: payload.email, password: payload.password });
   }
 
+  // Syncs updated user profile fields in memory and localStorage.
+  function updateUser(nextUser) {
+    localStorage.setItem('user', JSON.stringify(nextUser));
+    setUser(nextUser);
+  }
+
   // Clears the active user session from state and localStorage.
   function logout() {
     localStorage.removeItem('token');
@@ -43,7 +49,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, token, login, register, logout }}>
+    <AuthContext.Provider value={{ user, token, login, register, updateUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

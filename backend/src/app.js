@@ -5,6 +5,8 @@ import { createAuthRouter } from './routes/authRoutes.js';
 import { createEventRouter } from './routes/eventRoutes.js';
 import { createBookingRouter } from './routes/bookingRoutes.js';
 import { createFavoriteRouter } from './routes/favoriteRoutes.js';
+import { createUserRouter } from './routes/userRoutes.js';
+import { createAdminRouter } from './routes/adminRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 // Checks that the API server and SQLite database connection are responsive.
@@ -28,6 +30,8 @@ export function createApp(db, options = {}) {
   app.use('/api/events', createEventRouter());
   app.use('/api/bookings', createBookingRouter());
   app.use('/api/favorites', createFavoriteRouter());
+  app.use('/api/users', createUserRouter());
+  app.use('/api/admin', createAdminRouter());
 
   app.use(errorHandler);
   return app;
