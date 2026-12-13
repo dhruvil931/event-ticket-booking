@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Heart, MapPin, Ticket } from 'lucide-react';
+import { ArrowRight, Calendar, Heart, MapPin, Ticket } from 'lucide-react';
 import { CATEGORY_STYLES, formatEventDate, formatPrice } from '../utils/formatters.js';
 import Badge from './Badge.jsx';
 import Button from './Button.jsx';
@@ -12,14 +12,14 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
   const isSoldOut = event.seats_available <= 0;
   const isDisabled = hasStarted || isSoldOut;
 
-  let buttonLabel = 'Book';
+  let buttonLabel = 'Book Tickets';
   if (hasStarted) buttonLabel = 'Event started';
   else if (isSoldOut) buttonLabel = 'Sold out';
 
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
-      className="animate-fade-up rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      className="animate-fade-up rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-transform duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
       <div className="space-y-2 flex-1 min-w-0">
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -29,9 +29,9 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
           </Link>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
-          <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-indigo-500" />{event.venue}</span>
-          <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4 text-indigo-500" />{formatEventDate(event.date_time)}</span>
-          <span className="inline-flex items-center gap-1.5"><Ticket className="w-4 h-4 text-indigo-500" />{event.seats_available} left</span>
+          <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.venue}</span>
+          <span className="inline-flex items-center gap-1.5"><Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{formatEventDate(event.date_time)}</span>
+          <span className="inline-flex items-center gap-1.5"><Ticket className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />{event.seats_available} left</span>
         </div>
       </div>
 
@@ -48,7 +48,9 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
           </button>
         )}
         <Button size="sm" variant={isDisabled ? 'secondary' : 'primary'} disabled={isDisabled} onClick={() => onBook(event)}>
-          {buttonLabel}
+          <Ticket className="w-3.5 h-3.5" />
+          <span>{buttonLabel}</span>
+          {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-150" />}
         </Button>
       </div>
     </article>

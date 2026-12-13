@@ -21,7 +21,7 @@ const CATEGORY_TILES = [
   { key: 'theatre', icon: Theater, desc: 'Stage plays, musicals & improv' },
 ];
 
-// Displays the Home landing page with 3D hero, trending/upcoming events, venues, stats, and FAQ.
+// Displays the full-bleed Home landing page with upper-text hero, trending events, categories, and FAQ.
 export default function HomePage() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,72 +58,69 @@ export default function HomePage() {
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      <Hero3D />
+    <main>
+      <Hero3D stats={{ events: countEvents, booked: countBooked, users: countUsers }} />
 
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div><h2 className="text-2xl font-extrabold">Trending &amp; Filling Fast</h2><p className="text-sm text-slate-500 dark:text-slate-400">Events with the fewest seats remaining.</p></div>
-          <Link to="/events" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View all <ArrowRight className="w-4 h-4" /></Link>
-        </div>
-        {loading ? <EventSkeletonGrid /> : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featured.map((ev, idx) => <EventCard key={ev.id} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />)}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div><h2 className="text-2xl font-extrabold">Trending &amp; Filling Fast</h2><p className="text-sm text-slate-500 dark:text-slate-400">Events with the fewest seats remaining.</p></div>
+            <Link to="/events" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View all <ArrowRight className="w-4 h-4" /></Link>
           </div>
-        )}
-      </section>
+          {loading ? <EventSkeletonGrid /> : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featured.map((ev, idx) => <EventCard key={ev.id} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />)}
+            </div>
+          )}
+        </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-extrabold">Browse by Category</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {CATEGORY_TILES.map(({ key, icon: Icon, desc }) => {
-            const style = CATEGORY_STYLES[key];
-            return (
-              <Link key={key} to={`/events?category=${key}`} className={`rounded-2xl p-6 text-white bg-gradient-to-br ${style.gradient} shadow-md hover:-translate-y-1 transition-transform duration-150 space-y-2`}>
-                <Icon className="w-7 h-7" /><h3 className="text-lg font-extrabold">{style.label}</h3><p className="text-xs text-white/85">{desc}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div><h2 className="text-2xl font-extrabold">Coming Up Soon</h2><p className="text-sm text-slate-500 dark:text-slate-400">Next scheduled live events on the calendar.</p></div>
-          <Link to="/calendar" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Open calendar <ArrowRight className="w-4 h-4" /></Link>
-        </div>
-        {loading ? <EventSkeletonGrid /> : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {comingSoon.map((ev, idx) => <EventCard key={`soon-${ev.id}`} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />)}
+        <section className="space-y-4">
+          <h2 className="text-2xl font-extrabold">Browse by Category</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CATEGORY_TILES.map(({ key, icon: Icon, desc }) => {
+              const style = CATEGORY_STYLES[key];
+              return (
+                <Link key={key} to={`/events?category=${key}`} className="group relative overflow-hidden rounded-2xl p-6 min-h-[168px] text-white bg-slate-900 shadow-md hover:shadow-xl hover:-translate-y-1 transition-transform duration-150 flex flex-col justify-end">
+                  <img src={style.image} alt={style.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20" />
+                  <div className="relative z-10 space-y-1.5">
+                    <Icon className="w-6 h-6 text-amber-300" /><h3 className="text-lg font-extrabold">{style.label}</h3><p className="text-xs text-slate-200">{desc}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
-        )}
-      </section>
+        </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {[{ label: 'Upcoming Events', val: countEvents }, { label: 'Tickets Booked', val: countBooked }, { label: 'Happy Attendees', val: countUsers }].map((stat) => (
-          <div key={stat.label} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-sm">
-            <p className="text-3xl font-extrabold text-indigo-700 dark:text-indigo-400">{stat.val}</p>
-            <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">{stat.label}</p>
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div><h2 className="text-2xl font-extrabold">Coming Up Soon</h2><p className="text-sm text-slate-500 dark:text-slate-400">Next scheduled live events on the calendar.</p></div>
+            <Link to="/calendar" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Open calendar <ArrowRight className="w-4 h-4" /></Link>
           </div>
-        ))}
-      </section>
+          {loading ? <EventSkeletonGrid /> : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {comingSoon.map((ev, idx) => <EventCard key={`soon-${ev.id}`} event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />)}
+            </div>
+          )}
+        </section>
 
-      <HomeSections events={events} />
+        <HomeSections events={events} />
 
-      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-7 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {[
-          { icon: Search, title: '1. Search', text: 'Filter upcoming events by venue, category, date, or price.' },
-          { icon: ShieldCheck, title: '2. Book', text: 'Reserve seats atomically in one transaction with zero overselling.' },
-          { icon: CheckCircle2, title: '3. Get Your Ticket', text: 'Download your QR pass or add the event straight to your calendar.' },
-        ].map(({ icon: Icon, title, text }) => (
-          <div key={title} className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0"><Icon className="w-5 h-5" /></div>
-            <div><h3 className="font-bold">{title}</h3><p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{text}</p></div>
-          </div>
-        ))}
-      </section>
+        <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { icon: Search, title: '1. Search', text: 'Filter upcoming events by venue, category, date, or price.' },
+            { icon: ShieldCheck, title: '2. Book', text: 'Reserve seats atomically in one transaction with zero overselling.' },
+            { icon: CheckCircle2, title: '3. Get Your Ticket', text: 'Download your QR pass or add the event straight to your calendar.' },
+          ].map(({ icon: Icon, title, text }) => (
+            <div key={title} className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0"><Icon className="w-5 h-5" /></div>
+              <div><h3 className="font-bold">{title}</h3><p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{text}</p></div>
+            </div>
+          ))}
+        </section>
 
-      <HomeFaqCta />
+        <HomeFaqCta />
+      </div>
 
       <BookingModal event={selectedEvent} isOpen={Boolean(selectedEvent)} onClose={() => { setSelectedEvent(null); setConfirmedBooking(null); }} onConfirm={handleConfirm} isSubmitting={bookingBusy} isSuccess={Boolean(confirmedBooking)} confirmedBooking={confirmedBooking} />
     </main>
