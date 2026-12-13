@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Compass, Heart, Home, Ticket, User } from 'lucide-react';
 
 const MOBILE_TABS = [
@@ -9,14 +9,24 @@ const MOBILE_TABS = [
   { to: '/profile', label: 'Profile', icon: User },
 ];
 
-// Displays the fixed 5-tab mobile bottom navigation bar on small screens.
+// Displays the fixed 5-tab mobile bottom bar with a GPU sliding active pill.
 export default function MobileBottomNav() {
+  const { pathname } = useLocation();
+  const activeIdx = MOBILE_TABS.findIndex((t) => (t.end ? pathname === t.to : pathname.startsWith(t.to)));
+
   return (
     <nav
       aria-label="Mobile navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md"
+      className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md"
     >
-      <div className="grid grid-cols-5 h-16">
+      <div className="relative grid grid-cols-5 h-16">
+        {activeIdx >= 0 && (
+          <span
+            aria-hidden="true"
+            style={{ transform: `translateX(${activeIdx * 100}%)` }}
+            className="absolute top-0 left-0 w-1/5 h-0.5 brand-gradient transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+          />
+        )}
         {MOBILE_TABS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
@@ -24,7 +34,7 @@ export default function MobileBottomNav() {
             end={end}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${
-                isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'
+                isActive ? 'text-[var(--primary)]' : 'text-[var(--text-muted)]'
               }`
             }
           >

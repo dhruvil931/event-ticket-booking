@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext.jsx';
@@ -8,7 +8,9 @@ import ScrollProgressBar from './components/ScrollProgressBar.jsx';
 import Skeleton from './components/Skeleton.jsx';
 
 const Navbar = lazy(() => import('./components/Navbar.jsx'));
+const Footer = lazy(() => import('./components/Footer.jsx'));
 const MobileBottomNav = lazy(() => import('./components/MobileBottomNav.jsx'));
+const BackToTop = lazy(() => import('./components/BackToTop.jsx'));
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
 const HomePage = lazy(() => import('./pages/HomePage.jsx'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
@@ -34,22 +36,44 @@ function PageLoader() {
   );
 }
 
-// Wraps authenticated pages with the top navbar, 3D page transition, and mobile bottom tabs.
+// Wraps authenticated pages with observer-based Navbar, progress bar, footer, and back-to-top.
 function AuthenticatedLayout({ children }) {
   const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const navSentinelRef = useRef(null);
+  const topSentinelRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === navSentinelRef.current) setScrolled(!entry.isIntersecting);
+        if (entry.target === topSentinelRef.current) setShowTop(!entry.isIntersecting);
+      }
+    });
+    if (navSentinelRef.current) obs.observe(navSentinelRef.current);
+    if (topSentinelRef.current) obs.observe(topSentinelRef.current);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen pb-20 md:pb-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="relative min-h-screen flex flex-col pb-16 md:pb-0 bg-[var(--bg)] text-[var(--text)]">
+      <div ref={navSentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-6 w-px pointer-events-none" />
+      <div ref={topSentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-screen w-px pointer-events-none" />
       <ScrollProgressBar />
-      <Navbar />
-      <div key={pathname} className="animate-page-3d">
+      <Navbar scrolled={scrolled} />
+      <div key={pathname} className={`flex-1 animate-page-3d ${pathname === '/' ? '-mt-16' : ''}`}>
         {children}
       </div>
+      <Footer />
+      <BackToTop visible={showTop} />
       <MobileBottomNav />
     </div>
   );
 }
 
-// Configures code-split V2 routes, tab visibility pausing, and themed toast notifications.
+// Configures code-split routes, tab visibility pausing, and themed toast notifications.
 export default function App() {
   useEffect(() => {
     const syncVisibility = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
@@ -63,7 +87,15 @@ export default function App() {
         <Toaster
           position="top-right"
           toastOptions={{
-            className: '!rounded-xl !bg-white dark:!bg-slate-900 !text-slate-900 dark:!text-slate-100 !border !border-slate-200 dark:!border-slate-800 !shadow-lg !text-sm !font-medium',
+            style: {
+              background: 'var(--surface)',
+              color: 'var(--text)',
+              border: '1px solid var(--border)',
+              borderRadius: '14px',
+              boxShadow: 'var(--shadow-medium)',
+              fontSize: '0.875rem',
+              fontWeight: 500,
+            },
           }}
         />
         <Suspense fallback={<PageLoader />}>
