@@ -19,11 +19,11 @@ export default function AdminStats({ summary }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {cards.map(({ label, value, icon: Icon, accent }) => (
-        <div key={label} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex items-center gap-4">
+        <div key={label} className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-soft flex items-center gap-4">
           <div className={`p-3 rounded-xl ${accent}`}><Icon className="w-5 h-5" /></div>
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
-            <p className="text-2xl font-extrabold mt-0.5">{value}</p>
+            <p className="text-xs font-medium text-[var(--text-muted)]">{label}</p>
+            <p className="font-num text-2xl font-extrabold mt-0.5 text-[var(--text)]">{value}</p>
           </div>
         </div>
       ))}
