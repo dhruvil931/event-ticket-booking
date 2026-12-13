@@ -12,7 +12,7 @@ import Skeleton from '../components/Skeleton.jsx';
 
 const TABS = ['upcoming', 'past', 'cancelled'];
 
-// Displays realistic flippable QR ticket passes grouped by Upcoming, Past, and Cancelled.
+// Displays realistic 3D flip ticket passes grouped by Upcoming, Past, and Cancelled.
 export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
   const [tab, setTab] = useState('upcoming');
@@ -22,18 +22,12 @@ export default function MyBookingsPage() {
 
   const loadBookings = async () => {
     setLoading(true);
-    try {
-      setBookings(await fetchMyBookings());
-    } catch (err) {
-      toast.error(getErrorMessage(err, 'Failed to load bookings'));
-    } finally {
-      setLoading(false);
-    }
+    try { setBookings(await fetchMyBookings()); }
+    catch (err) { toast.error(getErrorMessage(err, 'Failed to load bookings')); }
+    finally { setLoading(false); }
   };
 
-  useEffect(() => {
-    loadBookings();
-  }, []);
+  useEffect(() => { loadBookings(); }, []);
 
   const handleConfirmCancel = async () => {
     if (!targetBooking) return;
@@ -43,11 +37,8 @@ export default function MyBookingsPage() {
       toast.success('Booking cancelled and seats returned.');
       setTargetBooking(null);
       await loadBookings();
-    } catch (err) {
-      toast.error(getErrorMessage(err, 'Could not cancel booking'));
-    } finally {
-      setCancelling(false);
-    }
+    } catch (err) { toast.error(getErrorMessage(err, 'Could not cancel booking')); }
+    finally { setCancelling(false); }
   };
 
   const nowMs = Date.now();
@@ -62,13 +53,13 @@ export default function MyBookingsPage() {
       <div className="no-print flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold">My Bookings</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Flip any ticket for your entry QR code, PDF print, or calendar export.</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">Flip any ticket for your entry QR code, PDF print, or calendar export.</p>
         </div>
-        <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="flex items-center gap-1.5 bg-[var(--surface)] p-1 rounded-xl border border-[var(--border)]">
           {TABS.map((key) => (
             <button key={key} type="button" onClick={() => setTab(key)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors duration-150 ${
-                tab === key ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                tab === key ? 'brand-gradient text-white' : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]'
               }`}>
               {key}
             </button>
@@ -79,16 +70,16 @@ export default function MyBookingsPage() {
       {loading ? (
         <div className="space-y-4">{[1, 2, 3].map((n) => <Skeleton key={n} className="h-44 rounded-2xl" />)}</div>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center space-y-4">
-          <Ticket className="w-12 h-12 mx-auto text-indigo-500 animate-float" />
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
+          <Ticket className="w-12 h-12 mx-auto text-[var(--primary)] animate-float" />
           <h3 className="text-lg font-bold">No {tab} passes</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Explore upcoming events and reserve your seats.</p>
+          <p className="text-sm text-[var(--text-muted)]">Explore upcoming events and reserve your seats.</p>
           <Link to="/events"><Button>Browse Events</Button></Link>
         </div>
       ) : (
         <div className="space-y-5">
           {visible.map((b, idx) => (
-            <ScrollReveal key={b.id} variant="up" delay={Math.min(idx * 50, 150)}>
+            <ScrollReveal key={b.id} delay={Math.min(idx * 40, 160)}>
               <TicketFlipCard booking={b} index={idx} onCancelClick={setTargetBooking} />
             </ScrollReveal>
           ))}

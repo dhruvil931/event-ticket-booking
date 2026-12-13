@@ -18,7 +18,7 @@ import ScrollReveal from '../components/ScrollReveal.jsx';
 const EMPTY_FILTERS = { name: '', venue: '', category: '', dateFrom: '', dateTo: '', minPrice: '', maxPrice: '' };
 const PAGE_SIZE = 9;
 
-// Displays searchable, sortable upcoming events in grid or list view with favorites and pagination.
+// Displays searchable, sortable upcoming events in grid or list view with 300 ms debounce.
 export default function DashboardPage() {
   const [searchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
@@ -35,7 +35,7 @@ export default function DashboardPage() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
-  const debouncedFilters = useDebounce(filters, 400);
+  const debouncedFilters = useDebounce(filters, 300);
   const { favoriteIds, toggleFavorite } = useFavorites();
 
   const loadEvents = useCallback(async (activeFilters, signal) => {
@@ -47,9 +47,7 @@ export default function DashboardPage() {
       setPage(1);
     } catch (err) {
       if (err?.code !== 'ERR_CANCELED' && err?.name !== 'CanceledError') toast.error(getErrorMessage(err, 'Failed to load events'));
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
+    } finally { if (!signal?.aborted) setLoading(false); }
   }, []);
 
   useEffect(() => {
@@ -65,11 +63,8 @@ export default function DashboardPage() {
       toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
       setConfirmedBooking(booking);
       await loadEvents(debouncedFilters);
-    } catch (err) {
-      toast.error(getErrorMessage(err, 'Booking failed'));
-    } finally {
-      setBookingBusy(false);
-    }
+    } catch (err) { toast.error(getErrorMessage(err, 'Booking failed')); }
+    finally { setBookingBusy(false); }
   }, [debouncedFilters, loadEvents]);
 
   const sortedEvents = useMemo(() => {
@@ -84,26 +79,22 @@ export default function DashboardPage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <section className="relative overflow-hidden rounded-2xl bg-slate-900 p-6 sm:p-7 text-white shadow-md">
-        <img
-          src="/images/venue-arena.jpg"
-          alt="Modern concert arena interior"
-          className="animate-ken-burns absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-indigo-950/60" />
+      <section className="relative overflow-hidden rounded-2xl bg-[#0A0F1F] p-6 sm:p-8 text-white shadow-medium border border-[var(--border)]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-grid opacity-65" />
+        <div aria-hidden="true" style={{ background: 'radial-gradient(circle at 85% 25%, rgba(124,58,237,0.4), transparent 55%)' }} className="pointer-events-none absolute inset-0" />
         <div className="relative z-10">
           <h1 className="text-3xl font-extrabold">Explore Events</h1>
-          <p className="mt-1 text-sm text-slate-200">Filter, sort, and save your favorite live shows.</p>
+          <p className="mt-1 text-sm text-slate-300">Filter, sort, and save your favorite live shows.</p>
         </div>
       </section>
 
       <FilterBar filters={filters} resultCount={sortedEvents.length} onChange={setFilters} onClear={() => setFilters(EMPTY_FILTERS)} sort={sort} onSortChange={setSort} viewMode={viewMode} onViewChange={setViewMode} />
 
       {loading ? <EventSkeletonGrid /> : sortedEvents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center space-y-4">
-          <CalendarX2 className="w-12 h-12 mx-auto text-indigo-500 animate-float" />
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
+          <CalendarX2 className="w-12 h-12 mx-auto text-[var(--primary)] animate-float" />
           <h3 className="text-lg font-bold">No matching events found</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Try clearing a filter or changing your search.</p>
+          <p className="text-sm text-[var(--text-muted)]">Try clearing a filter or changing your search.</p>
           <Button onClick={() => setFilters(EMPTY_FILTERS)}>Show all upcoming events</Button>
         </div>
       ) : (
@@ -111,7 +102,7 @@ export default function DashboardPage() {
           {viewMode === 'grid' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {pagedEvents.map((ev, idx) => (
-                <ScrollReveal key={ev.id} variant="up" delay={(idx % 3) * 60}>
+                <ScrollReveal key={ev.id} delay={(idx % 3) * 40}>
                   <EventCard event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
                 </ScrollReveal>
               ))}
@@ -119,7 +110,7 @@ export default function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {pagedEvents.map((ev, idx) => (
-                <ScrollReveal key={ev.id} variant="up" delay={Math.min(idx * 40, 160)}>
+                <ScrollReveal key={ev.id} delay={Math.min(idx * 40, 160)}>
                   <EventListRow event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
                 </ScrollReveal>
               ))}
@@ -129,7 +120,7 @@ export default function DashboardPage() {
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-3 pt-2">
               <Button size="sm" variant="secondary" disabled={page === 1} onClick={() => setPage((p) => p - 1)}><ChevronLeft className="w-4 h-4" /> Prev</Button>
-              <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Page {page} of {totalPages}</span>
+              <span className="font-num text-sm font-medium text-[var(--text-muted)]">Page {page} of {totalPages}</span>
               <Button size="sm" variant="secondary" disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>Next <ChevronRight className="w-4 h-4" /></Button>
             </div>
           )}
