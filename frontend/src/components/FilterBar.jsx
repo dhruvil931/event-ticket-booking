@@ -48,7 +48,7 @@ export default function FilterBar({ filters, resultCount = 0, onChange, onClear,
             const active = filters.category === key;
             return (
               <button key={label} type="button" onClick={() => updateField('category', key)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border active:scale-95 transition-transform duration-150 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border active:scale-95 transition-transform duration-fast ease-smooth ${
                   active ? 'border-transparent brand-gradient text-white shadow-soft' : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}>
                 {Icon && <Icon className="w-3.5 h-3.5" />} {label}
@@ -61,11 +61,11 @@ export default function FilterBar({ filters, resultCount = 0, onChange, onClear,
           <SortDropdown value={sort} onChange={onSortChange} />
           <div className="inline-flex items-center p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
             <button type="button" aria-label="Grid view" onClick={() => onViewChange('grid')}
-              className={`p-1.5 rounded-lg transition-colors duration-150 ${viewMode === 'grid' ? 'brand-gradient text-white shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text)]'}`}>
+              className={`p-1.5 rounded-lg transition-colors duration-fast ease-smooth ${viewMode === 'grid' ? 'brand-gradient text-white shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text)]'}`}>
               <LayoutGrid className="w-4 h-4" />
             </button>
             <button type="button" aria-label="List view" onClick={() => onViewChange('list')}
-              className={`p-1.5 rounded-lg transition-colors duration-150 ${viewMode === 'list' ? 'brand-gradient text-white shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text)]'}`}>
+              className={`p-1.5 rounded-lg transition-colors duration-fast ease-smooth ${viewMode === 'list' ? 'brand-gradient text-white shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text)]'}`}>
               <List className="w-4 h-4" />
             </button>
           </div>

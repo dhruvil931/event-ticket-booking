@@ -92,8 +92,8 @@ export default function LoginPage() {
           </span>
           <h1 className="text-4xl font-extrabold leading-tight">Book unforgettable live experiences in seconds.</h1>
           <div className="relative h-44 perspective-1000 preserve-3d">
-            {FLOATING_PASSES.map((p) => (
-              <div key={p.tag} style={{ transform: `translate3d(0,0,${p.tz}) rotate(${p.tag === 'CONCERT' ? '-7deg' : '7deg'})` }} className={`absolute ${p.pos} w-64 rounded-2xl bg-gradient-to-br ${p.grad} p-4 border border-white/20 shadow-lifted`}>
+            {FLOATING_PASSES.map((p, idx) => (
+              <div key={p.tag} style={{ '--tz': p.tz, animationDelay: `${idx * 500}ms` }} className={`animate-float-tilt absolute ${p.pos} w-64 rounded-2xl bg-gradient-to-br ${p.grad} p-4 border border-white/20 shadow-lifted`}>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-white/80">{p.tag}</p>
                 <p className="font-extrabold mt-1">{p.title}</p>
                 <p className="text-xs font-num text-[#FBBF24] mt-3">{p.seat}</p>

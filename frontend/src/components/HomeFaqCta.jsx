@@ -23,11 +23,11 @@ export default function HomeFaqCta() {
           {FAQS.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <ScrollReveal key={item.q} delay={idx * 40}>
+              <ScrollReveal key={item.q} index={idx}>
                 <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-soft">
                   <button type="button" onClick={() => setOpenIdx(isOpen ? -1 : idx)} className="w-full flex items-center justify-between gap-3 text-left font-bold text-sm text-[var(--text)]">
                     <span>{item.q}</span>
-                    <ChevronDown className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-base ease-smooth ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && <p className="mt-2.5 text-xs text-[var(--text-muted)] leading-relaxed">{item.a}</p>}
                 </div>

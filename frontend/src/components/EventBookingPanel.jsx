@@ -22,13 +22,13 @@ export default function EventBookingPanel({
         <div className="flex items-center gap-3">
           <button type="button" aria-label="Decrease tickets" disabled={!canBook || tickets <= 1 || bookingBusy}
             onClick={() => onTicketsChange(Math.max(1, tickets - 1))}
-            className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-150">
+            className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-fast ease-smooth">
             <Minus className="w-4 h-4" />
           </button>
           <span key={tickets} className="font-num w-6 text-center font-bold animate-pop">{tickets}</span>
           <button type="button" aria-label="Increase tickets" disabled={!canBook || tickets >= maxSeats || bookingBusy}
             onClick={() => onTicketsChange(Math.min(maxSeats, tickets + 1))}
-            className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-150">
+            className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] disabled:opacity-40 active:scale-95 transition-transform duration-fast ease-smooth">
             <Plus className="w-4 h-4" />
           </button>
         </div>

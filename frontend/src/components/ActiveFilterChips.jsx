@@ -25,7 +25,7 @@ export default function ActiveFilterChips({ filters, resultCount, onRemove, onCl
             key={key}
             type="button"
             onClick={() => onRemove(key)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors duration-150"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors duration-fast ease-smooth"
           >
             <span>{LABELS[key]}: {value}</span>
             <X className="w-3 h-3" />

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { fetchEvents, getCachedEvents, searchEvents } from '../api/eventsApi.js';
+import { fetchEvents, searchEvents } from '../api/eventsApi.js';
 import { bookTicketsRequest } from '../api/bookingsApi.js';
 import { getErrorMessage } from '../utils/formatters.js';
 import { useDebounce } from '../hooks/useDebounce.js';
@@ -21,7 +21,7 @@ const PAGE_SIZE = 9;
 // Displays searchable, sortable upcoming events in grid or list view with 300 ms debounce.
 export default function DashboardPage() {
   const [searchParams] = useSearchParams();
-  const [events, setEvents] = useState(() => getCachedEvents()?.events || []);
+  const [events, setEvents] = useState([]);
   const [filters, setFilters] = useState(() => ({
     ...EMPTY_FILTERS,
     name: searchParams.get('name') || '',
@@ -31,7 +31,7 @@ export default function DashboardPage() {
   const [sort, setSort] = useState('soonest');
   const [viewMode, setViewMode] = useState('grid');
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(() => !getCachedEvents());
+  const [loading, setLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -39,8 +39,7 @@ export default function DashboardPage() {
   const { favoriteIds, toggleFavorite } = useFavorites();
 
   const loadEvents = useCallback(async (activeFilters, signal) => {
-    const hasFilters = Object.values(activeFilters).some((v) => v !== '');
-    if (hasFilters || !getCachedEvents()) setLoading(true);
+    setLoading(true);
     try {
       const hasFilters = Object.values(activeFilters).some((v) => v !== '');
       const list = hasFilters ? await searchEvents(activeFilters, signal) : await fetchEvents(signal);
@@ -93,7 +92,7 @@ export default function DashboardPage() {
 
       {loading ? <EventSkeletonGrid /> : sortedEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
-          <CalendarX2 className="w-12 h-12 mx-auto text-[var(--primary)]" />
+          <CalendarX2 className="w-12 h-12 mx-auto text-[var(--primary)] animate-float" />
           <h3 className="text-lg font-bold">No matching events found</h3>
           <p className="text-sm text-[var(--text-muted)]">Try clearing a filter or changing your search.</p>
           <Button onClick={() => setFilters(EMPTY_FILTERS)}>Show all upcoming events</Button>
@@ -103,7 +102,7 @@ export default function DashboardPage() {
           {viewMode === 'grid' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {pagedEvents.map((ev, idx) => (
-                <ScrollReveal key={ev.id} delay={(idx % 3) * 40}>
+                <ScrollReveal key={ev.id} index={idx % 3}>
                   <EventCard event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
                 </ScrollReveal>
               ))}
@@ -111,7 +110,7 @@ export default function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {pagedEvents.map((ev, idx) => (
-                <ScrollReveal key={ev.id} delay={Math.min(idx * 40, 160)}>
+                <ScrollReveal key={ev.id} index={idx}>
                   <EventListRow event={ev} index={idx} isFavorited={favoriteIds.has(ev.id)} onToggleFavorite={toggleFavorite} onBook={setSelectedEvent} />
                 </ScrollReveal>
               ))}

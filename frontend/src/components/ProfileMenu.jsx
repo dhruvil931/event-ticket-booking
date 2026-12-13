@@ -26,7 +26,7 @@ export default function ProfileMenu() {
   };
 
   const itemClass =
-    'flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-150';
+    'flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors duration-fast ease-smooth';
 
   return (
     <div ref={menuRef} className="relative">
@@ -34,12 +34,12 @@ export default function ProfileMenu() {
         type="button"
         aria-label="Profile menu"
         onClick={() => setOpen((p) => !p)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 text-sm border border-slate-200/70 dark:border-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-150"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface-2)] text-sm border border-[var(--border)] hover:brightness-95 active:scale-95 transition-transform duration-fast ease-smooth"
       >
-        <User className="w-4 h-4 text-indigo-500" />
+        <User className="w-4 h-4 text-[var(--primary)]" />
         <span className="font-semibold max-w-[110px] truncate">{user?.name}</span>
         {user?.role === 'admin' && <Badge variant="concert">Admin</Badge>}
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform duration-base ease-smooth ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -57,7 +57,7 @@ export default function ProfileMenu() {
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors duration-150"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold text-[var(--danger)] hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors duration-fast ease-smooth"
           >
             <LogOut className="w-4 h-4" /> Logout
           </button>

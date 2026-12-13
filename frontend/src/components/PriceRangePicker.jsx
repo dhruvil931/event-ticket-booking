@@ -41,7 +41,7 @@ export default function PriceRangePicker({ minPrice, maxPrice, onChange }) {
   return (
     <div ref={popRef} className="relative">
       <button type="button" onClick={() => setOpen((p) => !p)}
-        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-colors duration-150 ${
+        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-colors duration-fast ease-smooth ${
           hasFilter ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-semibold' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300'
         }`}>
         <span className="inline-flex items-center gap-1.5 truncate"><IndianRupee className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />{label}</span>
@@ -59,7 +59,7 @@ export default function PriceRangePicker({ minPrice, maxPrice, onChange }) {
               const active = minPrice === p.min && maxPrice === p.max;
               return (
                 <button key={p.label} type="button" onClick={() => { onChange(p.min, p.max); setOpen(false); }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors duration-150 ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors duration-fast ease-smooth ${
                     active ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white'
                   }`}>
                   {p.label}

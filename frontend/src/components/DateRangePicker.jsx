@@ -56,7 +56,7 @@ export default function DateRangePicker({ dateFrom, dateTo, onChange }) {
   return (
     <div ref={popRef} className="relative">
       <button type="button" onClick={() => setOpen((p) => !p)}
-        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-colors duration-150 ${
+        className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-sm transition-colors duration-fast ease-smooth ${
           dateFrom ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-semibold' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300'
         }`}>
         <span className="inline-flex items-center gap-2 truncate"><Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />{label}</span>
@@ -72,7 +72,7 @@ export default function DateRangePicker({ dateFrom, dateTo, onChange }) {
           <div className="flex flex-wrap gap-1.5">
             {[{ l: 'Today', d: 0 }, { l: '7 Days', d: 7 }, { l: '30 Days', d: 30 }].map((p) => (
               <button key={p.l} type="button" onClick={() => applyPreset(p.d)}
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors duration-150">
+                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors duration-fast ease-smooth">
                 {p.l}
               </button>
             ))}
@@ -95,7 +95,7 @@ export default function DateRangePicker({ dateFrom, dateTo, onChange }) {
               const inRange = dateFrom && dateTo && ymd > dateFrom && ymd < dateTo;
               return (
                 <button key={ymd} type="button" onClick={() => handleDayClick(ymd)}
-                  className={`h-8 rounded-lg font-medium transition-colors duration-100 ${
+                  className={`h-8 rounded-lg font-medium transition-colors duration-fast ease-smooth ${
                     isEdge ? 'bg-indigo-700 text-white font-bold' : inRange ? 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}>
                   {day}

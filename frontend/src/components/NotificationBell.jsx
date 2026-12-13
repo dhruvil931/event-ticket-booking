@@ -87,7 +87,7 @@ export default function NotificationBell() {
   return (
     <div ref={menuRef} className="relative">
       <button type="button" aria-label="Notifications" onClick={handleToggle}
-        className="relative w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-150">
+        className="relative w-9 h-9 rounded-xl border border-[var(--border)] flex items-center justify-center hover:bg-[var(--surface-2)] active:scale-95 transition-transform duration-fast ease-smooth">
         <Bell className="w-4 h-4 text-slate-600 dark:text-slate-300" />
         {unread > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">
@@ -108,7 +108,7 @@ export default function NotificationBell() {
             <div className="space-y-1.5 max-h-72 overflow-y-auto">
               {items.map((item) => (
                 <Link key={item.id} to="/bookings" onClick={() => setOpen(false)}
-                  className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors duration-150">
+                  className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[var(--surface-2)] transition-colors duration-fast ease-smooth">
                   {iconFor(item.type)}
                   <div className="min-w-0">
                     <p className="text-xs font-semibold truncate">{item.title}</p>

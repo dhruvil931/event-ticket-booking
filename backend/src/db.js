@@ -39,9 +39,7 @@ function createEventsTable(db) {
       seats_available INTEGER NOT NULL CHECK (seats_available >= 0),
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS idx_events_date_time ON events(date_time);
-    CREATE INDEX IF NOT EXISTS idx_events_category ON events(category);
+    )
   `);
 }
 

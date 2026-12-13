@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarCheck, Lock, MapPin, QrCode, RefreshCw } from 'lucide-react';
 import { CATEGORY_STYLES } from '../utils/formatters.js';
@@ -13,14 +12,12 @@ const GUARANTEES = [
 
 // Displays popular venues derived from events and platform booking guarantees.
 export default function HomeSections({ events = [] }) {
-  const venues = useMemo(() => {
-    const venueStats = events.reduce((acc, ev) => {
-      if (!acc[ev.venue]) acc[ev.venue] = { count: 0, grad: (CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.concert).gradient };
-      acc[ev.venue].count += 1;
-      return acc;
-    }, {});
-    return Object.entries(venueStats).slice(0, 4);
-  }, [events]);
+  const venueStats = events.reduce((acc, ev) => {
+    if (!acc[ev.venue]) acc[ev.venue] = { count: 0, grad: (CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.concert).gradient };
+    acc[ev.venue].count += 1;
+    return acc;
+  }, {});
+  const venues = Object.entries(venueStats).slice(0, 4);
 
   return (
     <div className="space-y-14">
@@ -32,10 +29,10 @@ export default function HomeSections({ events = [] }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {venues.map(([venue, info], idx) => (
-              <ScrollReveal key={venue} delay={idx * 40}>
+              <ScrollReveal key={venue} index={idx}>
                 <Link
                   to={`/events?venue=${encodeURIComponent(venue)}`}
-                  className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${info.grad} text-white p-5 shadow-soft hover:shadow-medium hover:-translate-y-1 transition-transform duration-150 flex items-center gap-3.5`}
+                  className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${info.grad} text-white p-5 shadow-soft hover:shadow-medium hover:-translate-y-2 transition-[transform,box-shadow] duration-card ease-smooth flex items-center gap-3.5`}
                 >
                   <div className="p-2.5 rounded-xl bg-white/15 border border-white/20 text-[#FBBF24] shrink-0"><MapPin className="w-5 h-5" /></div>
                   <div className="min-w-0">
@@ -56,8 +53,8 @@ export default function HomeSections({ events = [] }) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {GUARANTEES.map(({ icon: Icon, title, desc }, idx) => (
-            <ScrollReveal key={title} delay={idx * 40}>
-              <div className="h-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-soft hover:-translate-y-0.5 transition-transform duration-150 space-y-2.5">
+            <ScrollReveal key={title} index={idx}>
+              <div className="h-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 shadow-soft hover:-translate-y-2 hover:shadow-medium transition-[transform,box-shadow] duration-card ease-smooth space-y-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] text-[var(--primary)] flex items-center justify-center"><Icon className="w-5 h-5" /></div>
                 <h3 className="font-bold text-sm text-[var(--text)]">{title}</h3>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">{desc}</p>

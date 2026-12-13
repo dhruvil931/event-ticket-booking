@@ -25,10 +25,10 @@ export default function SortDropdown({ value, onChange }) {
   return (
     <div ref={menuRef} className="relative">
       <button type="button" aria-label="Sort events" onClick={() => setOpen((p) => !p)}
-        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-150">
-        <ArrowUpDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface)] transition-colors duration-fast ease-smooth">
+        <ArrowUpDown className="w-3.5 h-3.5 text-[var(--primary)]" />
         <span>{current.label}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform duration-base ease-smooth ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -37,7 +37,7 @@ export default function SortDropdown({ value, onChange }) {
             const active = opt.value === value;
             return (
               <button key={opt.value} type="button" onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors duration-150 ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors duration-fast ease-smooth ${
                   active ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}>
                 <span>{opt.label}</span>

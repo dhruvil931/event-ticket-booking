@@ -123,6 +123,7 @@
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scale-in { from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.96); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
 @keyframes modal-3d-in {
   from { opacity: 0; transform: perspective(1000px) rotateX(10deg) translate3d(0, 32px, 0) scale(0.95); }
   to { opacity: 1; transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1); }
@@ -181,6 +182,7 @@
     animation-delay: calc(var(--step, 0) * var(--hero-step));
   }
   .animate-fade-in { animation: fade-in var(--dur-modal) var(--ease-out) both; }
+  .animate-scale-in { animation: scale-in var(--dur-base) var(--ease-out) both; }
   .animate-modal-3d { animation: modal-3d-in var(--dur-modal) var(--ease-spring) both; }
   .animate-ticket-drop { animation: ticket-drop-in var(--dur-flip) var(--ease-spring) both; }
   .animate-page-3d { animation: page-3d-in var(--dur-page) var(--ease-out) backwards; }

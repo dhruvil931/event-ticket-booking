@@ -37,7 +37,7 @@ export default function HowItWorksStory() {
           <p className="text-sm text-[var(--text-muted)]">Scroll through each step to watch your digital pass take shape.</p>
           <div
             style={{ transform: current.tf }}
-            className={`preserve-3d transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] rounded-2xl bg-gradient-to-br ${current.grad} p-6 text-white shadow-lifted border border-white/20`}
+            className={`preserve-3d transition-transform duration-base ease-smooth rounded-2xl bg-gradient-to-br ${current.grad} p-6 text-white shadow-lifted border border-white/20`}
           >
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white/85">
               <span>{current.tag}</span>
@@ -69,7 +69,7 @@ export default function HowItWorksStory() {
               data-step={idx}
               ref={(el) => { stepRefs.current[idx] = el; }}
               onClick={() => setActiveIdx(idx)}
-              className={`w-full text-left rounded-2xl p-6 border transition-[transform,border-color,box-shadow] duration-200 ${
+              className={`w-full text-left rounded-2xl p-6 border transition-[transform,border-color,box-shadow] duration-base ease-smooth ${
                 isActive ? 'bg-[var(--surface)] border-[var(--primary)] shadow-medium translate-x-1' : 'bg-[var(--surface)]/70 border-[var(--border)] opacity-75 hover:opacity-100'
               }`}
             >

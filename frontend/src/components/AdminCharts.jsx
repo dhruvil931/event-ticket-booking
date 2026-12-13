@@ -31,7 +31,7 @@ export default function AdminCharts({ bookingsByCategory = [], revenueByEvent = 
                   <div className="h-2.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
                     <div
                       style={{ transform: `scaleX(${ratio})` }}
-                      className={`h-full w-full origin-left transition-transform duration-300 ease-out rounded-full ${BAR_COLORS[item.category] || 'bg-[var(--primary)]'}`}
+                      className={`h-full w-full origin-left transition-transform duration-reveal ease-smooth rounded-full ${BAR_COLORS[item.category] || 'bg-[var(--primary)]'}`}
                     />
                   </div>
                 </div>
