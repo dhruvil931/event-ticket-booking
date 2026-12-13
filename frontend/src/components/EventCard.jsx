@@ -2,13 +2,11 @@ import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Heart, MapPin, Ticket } from 'lucide-react';
 import { CATEGORY_STYLES, formatEventDate, formatPrice, getEventTimingHint } from '../utils/formatters.js';
-import { useTilt } from '../hooks/useTilt.js';
 import Badge from './Badge.jsx';
 import Button from './Button.jsx';
 
-// Displays a 3D tilt-enabled event card with favorite heart, glare, and seats bar.
+// Displays an event card with smooth lift hover, seats progress bar, and booking action.
 function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index = 0 }) {
-  const { ref, tiltHandlers } = useTilt(8);
   const style = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.concert;
   const hasStarted = new Date(event.date_time).getTime() <= Date.now();
   const isSoldOut = event.seats_available <= 0;
@@ -24,13 +22,10 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
 
   return (
     <article
-      ref={ref}
-      {...tiltHandlers}
       style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
-      className="group relative tilt-3d animate-fade-up rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl flex flex-col"
+      className="animate-fade-up rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform duration-150 ease-out flex flex-col"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 tilt-glare" />
-      <Link to={`/events/${event.id}`} className={`relative overflow-hidden card-shine bg-gradient-to-r ${style.gradient} p-5 text-white flex items-start justify-between gap-3`}>
+      <Link to={`/events/${event.id}`} className={`bg-gradient-to-r ${style.gradient} p-5 text-white flex items-start justify-between gap-3`}>
         <div>
           <Badge variant="glass">{style.label}</Badge>
           <h3 className="mt-3 text-lg font-bold leading-snug">{event.name}</h3>
@@ -52,26 +47,26 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
         </div>
       </Link>
 
-      <div className="p-5 flex-1 flex flex-col justify-between gap-4 relative z-10">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-indigo-500 shrink-0" />
+            <MapPin className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span className="truncate">{event.venue}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4 text-indigo-500 shrink-0" />{formatEventDate(event.date_time)}</span>
+            <span className="inline-flex items-center gap-2"><Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />{formatEventDate(event.date_time)}</span>
             {timingHint && <Badge variant="conference">{timingHint}</Badge>}
           </div>
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5">
-                <Ticket className="w-4 h-4 text-indigo-500 shrink-0" />
+                <Ticket className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 {isSoldOut ? '0 seats left' : isLowSeats ? `Only ${event.seats_available} seats left!` : `${event.seats_available} seats left`}
               </span>
               {isLowSeats && <Badge variant="warning" pulse>Few left</Badge>}
             </div>
             <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div style={{ transform: `scaleX(${ratio})` }} className={`h-full w-full origin-left transition-transform duration-200 ease-out rounded-full ${isLowSeats ? 'bg-amber-500' : 'bg-gradient-to-r from-indigo-500 to-violet-500'}`} />
+              <div style={{ transform: `scaleX(${ratio})` }} className={`h-full w-full origin-left transition-transform duration-200 ease-out rounded-full ${isLowSeats ? 'bg-amber-500' : 'bg-indigo-600'}`} />
             </div>
           </div>
         </div>

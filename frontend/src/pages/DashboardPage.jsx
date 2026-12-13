@@ -24,6 +24,7 @@ export default function DashboardPage() {
   const [filters, setFilters] = useState(() => ({
     ...EMPTY_FILTERS,
     name: searchParams.get('name') || '',
+    venue: searchParams.get('venue') || '',
     category: searchParams.get('category') || '',
   }));
   const [sort, setSort] = useState('soonest');
@@ -87,7 +88,7 @@ export default function DashboardPage() {
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Filter, sort, and save your favorite live shows.</p>
       </div>
 
-      <FilterBar filters={filters} onChange={setFilters} onClear={() => setFilters(EMPTY_FILTERS)} sort={sort} onSortChange={setSort} viewMode={viewMode} onViewChange={setViewMode} />
+      <FilterBar filters={filters} resultCount={sortedEvents.length} onChange={setFilters} onClear={() => setFilters(EMPTY_FILTERS)} sort={sort} onSortChange={setSort} viewMode={viewMode} onViewChange={setViewMode} />
 
       {loading ? <EventSkeletonGrid /> : sortedEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center space-y-4">

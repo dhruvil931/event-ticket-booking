@@ -127,7 +127,7 @@ export default function EventDetailsPage() {
               {event.seats_available > 0 && event.seats_available <= 10 && <Badge variant="warning" pulse>Only {event.seats_available} left!</Badge>}
             </div>
             <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div style={{ transform: `scaleX(${ratio})` }} className="h-full w-full origin-left transition-transform duration-200 bg-gradient-to-r from-indigo-500 to-fuchsia-500 rounded-full" />
+              <div style={{ transform: `scaleX(${ratio})` }} className="h-full w-full origin-left transition-transform duration-200 bg-indigo-600 rounded-full" />
             </div>
           </div>
         </div>

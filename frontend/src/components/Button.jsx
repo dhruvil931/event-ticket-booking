@@ -2,11 +2,11 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-[0_3px_0_0_rgba(49,46,129,0.6),0_8px_16px_-4px_rgba(99,102,241,0.4)] hover:opacity-95',
+    'bg-gradient-to-r from-indigo-700 to-blue-600 text-white shadow-[0_3px_0_0_rgba(30,58,138,0.55),0_6px_14px_-4px_rgba(37,99,235,0.35)] hover:from-indigo-600 hover:to-blue-500',
   secondary:
     'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 shadow-[0_2px_0_0_rgba(148,163,184,0.35)] hover:bg-slate-100 dark:hover:bg-slate-800',
   danger:
-    'bg-rose-600 text-white shadow-[0_3px_0_0_rgba(136,19,55,0.6),0_8px_16px_-4px_rgba(225,29,72,0.35)] hover:bg-rose-700',
+    'bg-rose-700 text-white shadow-[0_3px_0_0_rgba(136,19,55,0.55),0_6px_14px_-4px_rgba(190,18,60,0.3)] hover:bg-rose-600',
   ghost:
     'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
 };
@@ -17,7 +17,7 @@ const SIZES = {
   lg: 'px-5 py-3 text-sm rounded-xl',
 };
 
-// Displays a raised 3D button with snappy 120 ms hover/press transforms and loading spinner.
+// Displays a raised 3D button with cursor pointer, snappy hover/press transforms, and loading spinner.
 export default function Button({
   children,
   variant = 'primary',
@@ -31,7 +31,7 @@ export default function Button({
   const isDisabled = disabled || loading;
   const motionClass = isDisabled
     ? 'opacity-55 cursor-not-allowed'
-    : 'hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98]';
+    : 'cursor-pointer hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98]';
 
   return (
     <button

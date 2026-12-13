@@ -46,9 +46,9 @@ export default function Hero3D() {
     >
       <div className="lg:col-span-7 space-y-5 relative z-10">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 border border-white/15">
-          <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" /> Instant Seat Reservations
+          <Sparkles className="w-3.5 h-3.5 text-sky-300" /> Instant Seat Reservations
         </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-fuchsia-200 bg-clip-text text-transparent leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent leading-tight">
           Live concerts, summits &amp; matches in one pass.
         </h1>
         <p className="text-slate-300 text-sm sm:text-base max-w-xl">
@@ -62,7 +62,7 @@ export default function Hero3D() {
               placeholder="Search concerts, conferences, stadiums..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-fuchsia-400"
+              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
           </div>
           <Button type="submit" size="lg">Explore</Button>
@@ -76,11 +76,11 @@ export default function Hero3D() {
         />
         <div
           style={{ transform: 'translate3d(calc(var(--hx, 0px) * 0.5), calc(var(--hy, 0px) * 0.5), 10px) rotate(5deg)' }}
-          className="absolute w-64 h-36 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-rose-500/30 border border-white/20 transition-transform duration-150 ease-out"
+          className="absolute w-64 h-36 rounded-2xl bg-gradient-to-br from-sky-500/30 to-blue-600/30 border border-white/20 transition-transform duration-150 ease-out"
         />
         <div
           style={{ transform: 'translate3d(var(--hx, 0px), var(--hy, 0px), 40px)' }}
-          className="relative w-68 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-5 border border-white/25 shadow-2xl animate-float transition-transform duration-150 ease-out"
+          className="relative w-68 rounded-2xl bg-gradient-to-br from-indigo-700 to-blue-700 p-5 border border-white/25 shadow-2xl animate-float transition-transform duration-150 ease-out"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-indigo-100">
             <span className="inline-flex items-center gap-1"><Ticket className="w-3.5 h-3.5" /> STAGEPASS VIP</span>

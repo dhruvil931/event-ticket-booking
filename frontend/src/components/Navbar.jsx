@@ -45,10 +45,10 @@ export default function Navbar() {
     <header className={`sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md ${scrolled ? 'shadow-md' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2 font-extrabold text-lg tracking-tight shrink-0">
-          <span className="p-2 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-md">
+          <span className="p-2 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-600 text-white shadow-md">
             <Ticket className="w-5 h-5" />
           </span>
-          <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-indigo-700 to-blue-600 dark:from-indigo-400 dark:to-sky-400 bg-clip-text text-transparent">
             StagePass
           </span>
         </Link>
@@ -75,7 +75,7 @@ export default function Navbar() {
               transform: `translateX(${indicator.left}px) scaleX(${indicator.width / 100})`,
               opacity: indicator.visible ? 1 : 0,
             }}
-            className="absolute bottom-0 left-0 w-[100px] h-0.5 origin-left rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+            className="absolute bottom-0 left-0 w-[100px] h-0.5 origin-left rounded-full bg-gradient-to-r from-indigo-600 to-blue-600 transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
           />
         </nav>
 

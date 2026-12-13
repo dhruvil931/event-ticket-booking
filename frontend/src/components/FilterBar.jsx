@@ -1,66 +1,78 @@
-import { LayoutGrid, List, X } from 'lucide-react';
-import Button from './Button.jsx';
+import { LayoutGrid, List, MapPin, Mic2, Music, Search, Theater, Trophy, X } from 'lucide-react';
+import ActiveFilterChips from './ActiveFilterChips.jsx';
+import DateRangePicker from './DateRangePicker.jsx';
+import PriceRangePicker from './PriceRangePicker.jsx';
+import SortDropdown from './SortDropdown.jsx';
 
-const CATEGORIES = ['all', 'concert', 'conference', 'sports', 'theatre'];
+const CATEGORIES = [
+  { key: '', label: 'All Events', icon: null },
+  { key: 'concert', label: 'Concert', icon: Music },
+  { key: 'conference', label: 'Conference', icon: Mic2 },
+  { key: 'sports', label: 'Sports', icon: Trophy },
+  { key: 'theatre', label: 'Theatre', icon: Theater },
+];
 
-// Displays event search filters, sort order selector, grid/list toggle, and Clear button.
-export default function FilterBar({ filters, onChange, onClear, sort, onSortChange, viewMode, onViewChange }) {
+// Displays an icon-guided filter bar with range pickers, curved sort dropdown, and grid/list toggle.
+export default function FilterBar({ filters, resultCount = 0, onChange, onClear, sort, onSortChange, viewMode, onViewChange }) {
   const updateField = (key, value) => onChange({ ...filters, [key]: value });
-  const inputClass = 'px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
 
   return (
-    <section className="md:sticky md:top-20 z-30 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-        <input type="text" placeholder="Event name..." value={filters.name} onChange={(e) => updateField('name', e.target.value)} className={inputClass} />
-        <input type="text" placeholder="Venue..." value={filters.venue} onChange={(e) => updateField('venue', e.target.value)} className={inputClass} />
-        <input type="date" aria-label="Date from" value={filters.dateFrom} onChange={(e) => updateField('dateFrom', e.target.value)} className={inputClass} />
-        <input type="date" aria-label="Date to" value={filters.dateTo} onChange={(e) => updateField('dateTo', e.target.value)} className={inputClass} />
-        <input type="number" min="0" placeholder="Min ₹" value={filters.minPrice} onChange={(e) => updateField('minPrice', e.target.value)} className={inputClass} />
-        <input type="number" min="0" placeholder="Max ₹" value={filters.maxPrice} onChange={(e) => updateField('maxPrice', e.target.value)} className={inputClass} />
+    <section className="md:sticky md:top-20 z-30 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-md space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+        <div className="relative lg:col-span-4">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input type="text" placeholder="Search event name..." value={filters.name} onChange={(e) => updateField('name', e.target.value)}
+            className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          {filters.name && <button type="button" aria-label="Clear name" onClick={() => updateField('name', '')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"><X className="w-4 h-4" /></button>}
+        </div>
+
+        <div className="relative lg:col-span-3">
+          <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input type="text" placeholder="Any venue or hall..." value={filters.venue} onChange={(e) => updateField('venue', e.target.value)}
+            className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          {filters.venue && <button type="button" aria-label="Clear venue" onClick={() => updateField('venue', '')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"><X className="w-4 h-4" /></button>}
+        </div>
+
+        <div className="lg:col-span-3">
+          <DateRangePicker dateFrom={filters.dateFrom} dateTo={filters.dateTo} onChange={(from, to) => onChange({ ...filters, dateFrom: from, dateTo: to })} />
+        </div>
+
+        <div className="lg:col-span-2">
+          <PriceRangePicker minPrice={filters.minPrice} maxPrice={filters.maxPrice} onChange={(min, max) => onChange({ ...filters, minPrice: min, maxPrice: max })} />
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((cat) => {
-            const active = (cat === 'all' && !filters.category) || filters.category === cat;
+          {CATEGORIES.map(({ key, label, icon: Icon }) => {
+            const active = filters.category === key;
             return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => updateField('category', cat === 'all' ? '' : cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize active:scale-95 transition-transform duration-150 ${
-                  active ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                {cat}
+              <button key={label} type="button" onClick={() => updateField('category', key)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border active:scale-95 transition-transform duration-150 ${
+                  active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-blue-600 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}>
+                {Icon && <Icon className="w-3.5 h-3.5" />} {label}
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2">
-          <select aria-label="Sort events" value={sort} onChange={(e) => onSortChange(e.target.value)} className={inputClass}>
-            <option value="soonest">Sort: Soonest</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-
-          <div className="flex rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="flex items-center justify-end gap-2.5 shrink-0">
+          <SortDropdown value={sort} onChange={onSortChange} />
+          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
             <button type="button" aria-label="Grid view" onClick={() => onViewChange('grid')}
-              className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-950 text-slate-500'}`}>
+              className={`p-1.5 rounded-lg transition-colors duration-150 ${viewMode === 'grid' ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}>
               <LayoutGrid className="w-4 h-4" />
             </button>
             <button type="button" aria-label="List view" onClick={() => onViewChange('list')}
-              className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-slate-50 dark:bg-slate-950 text-slate-500'}`}>
+              className={`p-1.5 rounded-lg transition-colors duration-150 ${viewMode === 'list' ? 'bg-indigo-700 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}>
               <List className="w-4 h-4" />
             </button>
           </div>
-
-          <Button size="sm" variant="secondary" onClick={onClear}>
-            <X className="w-3.5 h-3.5" /> Clear
-          </Button>
         </div>
       </div>
+
+      <ActiveFilterChips filters={filters} resultCount={resultCount} onRemove={(key) => updateField(key, '')} onClear={onClear} />
     </section>
   );
 }

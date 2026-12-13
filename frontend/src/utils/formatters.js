@@ -2,19 +2,19 @@
 export const CATEGORY_STYLES = {
   concert: {
     label: 'Concert',
-    gradient: 'from-violet-600 via-purple-600 to-fuchsia-600',
+    gradient: 'from-indigo-700 to-indigo-500',
   },
   conference: {
     label: 'Conference',
-    gradient: 'from-sky-500 via-blue-600 to-indigo-600',
+    gradient: 'from-sky-700 to-blue-600',
   },
   sports: {
     label: 'Sports',
-    gradient: 'from-emerald-500 via-teal-600 to-cyan-600',
+    gradient: 'from-emerald-700 to-teal-600',
   },
   theatre: {
     label: 'Theatre',
-    gradient: 'from-rose-500 via-pink-600 to-fuchsia-600',
+    gradient: 'from-rose-700 to-red-800',
   },
 };
 

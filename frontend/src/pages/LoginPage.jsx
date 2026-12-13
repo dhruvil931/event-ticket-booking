@@ -83,7 +83,7 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-slate-50 dark:bg-slate-950">
-      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white">
+      <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-12 bg-gradient-to-br from-slate-900 via-indigo-900 to-blue-800 text-white">
         <div className="flex items-center gap-3 font-extrabold text-2xl">
           <span className="p-2.5 rounded-2xl bg-white/15"><Ticket className="w-6 h-6" /></span>
           StagePass

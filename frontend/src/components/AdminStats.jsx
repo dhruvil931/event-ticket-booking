@@ -12,7 +12,7 @@ export default function AdminStats({ summary }) {
   const cards = [
     { label: 'Total Events', value: totalEvents, icon: Calendar, accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/15' },
     { label: 'Tickets Sold', value: ticketsSold, icon: Ticket, accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/15' },
-    { label: 'Confirmed Revenue', value: formatPrice(revenue), icon: IndianRupee, accent: 'text-fuchsia-600 dark:text-fuchsia-400 bg-fuchsia-500/15' },
+    { label: 'Confirmed Revenue', value: formatPrice(revenue), icon: IndianRupee, accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/15' },
     { label: 'Active Users', value: activeUsers, icon: Users, accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/15' },
   ];
 

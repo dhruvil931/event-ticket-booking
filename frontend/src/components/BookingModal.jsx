@@ -6,7 +6,7 @@ import { formatPrice } from '../utils/formatters.js';
 import Modal from './Modal.jsx';
 import Button from './Button.jsx';
 
-const CONFETTI_COLORS = ['bg-indigo-500', 'bg-violet-500', 'bg-fuchsia-500', 'bg-emerald-400', 'bg-amber-400'];
+const CONFETTI_COLORS = ['bg-indigo-600', 'bg-sky-500', 'bg-blue-600', 'bg-emerald-500', 'bg-amber-500'];
 
 // Displays a 3D booking stepper modal with checkmark, 1s CSS confetti, and QR ticket preview.
 export default function BookingModal({
@@ -99,7 +99,7 @@ export default function BookingModal({
 
           <div className="flex items-center justify-between text-sm pt-2 border-t border-slate-100 dark:border-slate-800">
             <span className="text-slate-500 dark:text-slate-400">Total Price</span>
-            <span className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">{formatPrice(totalPrice)}</span>
+            <span className="text-2xl font-extrabold text-indigo-700 dark:text-indigo-400">{formatPrice(totalPrice)}</span>
           </div>
 
           <div className="flex items-center justify-end gap-3">

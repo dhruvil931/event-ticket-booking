@@ -45,7 +45,7 @@ export default function TicketFlipCard({ booking, index = 0, onCancelClick }) {
           <div className={`relative border-t sm:border-t-0 sm:border-l border-dashed border-slate-300 dark:border-slate-700 p-5 sm:w-48 flex sm:flex-col items-center sm:items-end justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/40 ${!isConfirmed ? 'ticket-stub-torn' : ''}`}>
             <span aria-hidden="true" className="hidden sm:block w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 absolute -top-2 -left-2" />
             <span aria-hidden="true" className="hidden sm:block w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 absolute -bottom-2 -left-2" />
-            <span className="text-xl font-extrabold bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">{formatPrice(booking.total_price)}</span>
+            <span className="text-xl font-extrabold text-indigo-700 dark:text-indigo-400">{formatPrice(booking.total_price)}</span>
             <div aria-hidden="true" className="hidden sm:flex gap-0.5 h-5 opacity-45">
               {[2, 1, 3, 1, 2, 1, 2, 3, 1, 2].map((w, i) => <span key={i} style={{ width: `${w * 2}px` }} className="bg-slate-700 dark:bg-slate-300 rounded-xs" />)}
             </div>

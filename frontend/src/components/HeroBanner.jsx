@@ -16,9 +16,9 @@ export default function HeroBanner({ searchName, onSearchChange }) {
       />
       <div className="relative z-10 max-w-2xl space-y-4">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 border border-white/15">
-          <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" /> Live Events & Passes
+          <Sparkles className="w-3.5 h-3.5 text-sky-300" /> Live Events & Passes
         </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-fuchsia-200 bg-clip-text text-transparent">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent">
           Find your next unforgettable night
         </h1>
         <p className="text-slate-300 text-sm sm:text-base">
@@ -31,7 +31,7 @@ export default function HeroBanner({ searchName, onSearchChange }) {
             placeholder="Search events by name..."
             value={searchName}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-fuchsia-400"
+            className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
         </div>
       </div>

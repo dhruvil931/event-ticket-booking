@@ -41,7 +41,7 @@ export default function EventBookingPanel({
 
       <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
         <span className="text-sm text-slate-500">Total</span>
-        <span className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">
+        <span className="text-2xl font-extrabold text-indigo-700 dark:text-indigo-400">
           {formatPrice(event.price * tickets)}
         </span>
       </div>

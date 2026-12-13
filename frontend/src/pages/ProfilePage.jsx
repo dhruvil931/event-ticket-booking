@@ -77,7 +77,7 @@ export default function ProfilePage() {
 
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <section className="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-7 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <section className="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-900 to-blue-800 p-7 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="p-3.5 rounded-2xl bg-white/15"><User className="w-7 h-7" /></div>
           <div>
