@@ -88,6 +88,7 @@ npm run build
 | `POST` | `/api/auth/login` | Public | Authenticate and receive a 1-day JWT |
 | `GET` | `/api/events` | User / Admin | List upcoming events sorted by date |
 | `GET` | `/api/events/search` | User / Admin | Search upcoming events (`name`, `venue`, `category`, `dateFrom`, `dateTo`, `minPrice`, `maxPrice`) |
+| `GET` | `/api/events/:id` | User / Admin | Get full details for a single event |
 | `POST` | `/api/events` | Admin | Create a new upcoming event |
 | `PUT` | `/api/events/:id` | Admin | Update event details and total seats |
 | `DELETE` | `/api/events/:id` | Admin | Delete an event (`409` if confirmed bookings exist) |
@@ -95,6 +96,11 @@ npm run build
 | `POST` | `/api/events/:id/book` | User / Admin | Atomically book tickets with price snapshot |
 | `GET` | `/api/bookings/me` | User / Admin | List the current user's bookings, newest first |
 | `POST` | `/api/bookings/:id/cancel` | Owner | Cancel a confirmed booking and return seats |
+| `POST` | `/api/favorites/:eventId` | User / Admin | Toggle an event in the user's favorites |
+| `GET` | `/api/favorites` | User / Admin | List the current user's favorited events |
+| `GET` | `/api/users/me` | User / Admin | Get user profile (no hash) and booking totals |
+| `PUT` | `/api/users/me` | User / Admin | Update user name and/or password (requires `oldPassword`) |
+| `GET` | `/api/admin/stats` | Admin | Get summary metrics, category breakdown, event revenue, and bookings |
 
 ---
 
@@ -112,36 +118,21 @@ npm run build
 ### Backend (`npm run test:coverage` in `backend/`)
 
 ```text
-Test Suites: 9 passed, 9 total
-Tests:       69 passed, 69 total
+Test Suites: 12 passed, 12 total
+Tests:       85 passed, 85 total
 
------------------------|---------|----------|---------|---------|---------------------------
-File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
------------------------|---------|----------|---------|---------|---------------------------
-All files              |   95.23 |    84.27 |     100 |    95.2 |
- src                   |   96.29 |    55.55 |     100 |   96.29 |
-  app.js               |     100 |      100 |     100 |     100 |
-  db.js                |    92.3 |       20 |     100 |    92.3 | 9
- src/controllers       |   96.07 |       50 |     100 |   96.07 |
-  authController.js    |     100 |      100 |     100 |     100 |
-  bookingController.js |   93.33 |       50 |     100 |   93.33 | 22
-  eventController.js   |   96.42 |       50 |     100 |   96.42 | 27
- src/middleware        |   83.33 |    85.71 |     100 |   83.33 |
-  authenticate.js      |     100 |      100 |     100 |     100 |
-  errorHandler.js      |      50 |    66.66 |     100 |      50 | 4,9-10
-  requireAdmin.js      |     100 |      100 |     100 |     100 |
- src/routes            |     100 |       50 |     100 |     100 |
-  authRoutes.js        |     100 |       50 |     100 |     100 | 17
-  bookingRoutes.js     |     100 |      100 |     100 |     100 |
-  eventRoutes.js       |     100 |      100 |     100 |     100 |
- src/services          |     100 |    97.05 |     100 |     100 |
-  authService.js       |     100 |      100 |     100 |     100 |
-  bookingService.js    |     100 |      100 |     100 |     100 |
-  eventService.js      |     100 |    93.75 |     100 |     100 | 23
- src/utils             |   89.04 |    84.37 |     100 |   88.73 |
-  AppError.js          |     100 |      100 |     100 |     100 |
-  validators.js        |   88.57 |    84.37 |     100 |   88.23 | 15,30,33,41,49,84,103,113
------------------------|---------|----------|---------|---------|---------------------------
+------------------------|---------|----------|---------|---------|------------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+------------------------|---------|----------|---------|---------|------------------------
+All files               |    95.3 |    85.24 |     100 |   95.75 |
+ src/services           |   98.63 |     93.1 |     100 |     100 |
+  adminService.js       |     100 |      100 |     100 |     100 |
+  authService.js        |     100 |      100 |     100 |     100 |
+  bookingService.js     |     100 |      100 |     100 |     100 |
+  eventService.js       |     100 |    93.75 |     100 |     100 | 23
+  favoriteService.js    |     100 |      100 |     100 |     100 |
+  userService.js        |    92.3 |    86.36 |     100 |     100 | 30-48
+------------------------|---------|----------|---------|---------|------------------------
 ```
 
 ### Frontend (`npm test` in `frontend/`)
