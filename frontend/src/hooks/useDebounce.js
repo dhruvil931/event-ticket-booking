@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-// Delays updating a value until the user pauses typing for the specified milliseconds.
-export function useDebounce(value, delay = 400) {
+// Delays updating a value until typing pauses for 300 ms to avoid extra API calls.
+export function useDebounce(value, delay = 300) {
   const [debounced, setDebounced] = useState(value);
 
   useEffect(() => {
