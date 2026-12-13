@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarCheck, Lock, MapPin, QrCode, RefreshCw } from 'lucide-react';
 import { CATEGORY_STYLES } from '../utils/formatters.js';
@@ -12,12 +13,14 @@ const GUARANTEES = [
 
 // Displays popular venues derived from events and platform booking guarantees.
 export default function HomeSections({ events = [] }) {
-  const venueStats = events.reduce((acc, ev) => {
-    if (!acc[ev.venue]) acc[ev.venue] = { count: 0, grad: (CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.concert).gradient };
-    acc[ev.venue].count += 1;
-    return acc;
-  }, {});
-  const venues = Object.entries(venueStats).slice(0, 4);
+  const venues = useMemo(() => {
+    const venueStats = events.reduce((acc, ev) => {
+      if (!acc[ev.venue]) acc[ev.venue] = { count: 0, grad: (CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.concert).gradient };
+      acc[ev.venue].count += 1;
+      return acc;
+    }, {});
+    return Object.entries(venueStats).slice(0, 4);
+  }, [events]);
 
   return (
     <div className="space-y-14">

@@ -4,6 +4,12 @@ import { describe, expect, test, vi } from 'vitest';
 import ScrollReveal from '../components/ScrollReveal.jsx';
 import ScrollProgressBar from '../components/ScrollProgressBar.jsx';
 import Modal from '../components/Modal.jsx';
+import { usePerformanceMode } from '../hooks/usePerformanceMode.js';
+
+function LiteProbe() {
+  usePerformanceMode();
+  return <span>lite-probe</span>;
+}
 
 describe('Scroll & 3D Accessibility Primitives', () => {
   test('ScrollReveal renders content visibly when IntersectionObserver is absent', () => {
@@ -31,5 +37,14 @@ describe('Scroll & 3D Accessibility Primitives', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  test('usePerformanceMode toggles lite class on low-core devices', () => {
+    const orig = Object.getOwnPropertyDescriptor(navigator, 'hardwareConcurrency');
+    Object.defineProperty(navigator, 'hardwareConcurrency', { value: 2, configurable: true });
+    render(<LiteProbe />);
+    expect(document.documentElement.classList.contains('lite')).toBe(true);
+    if (orig) Object.defineProperty(navigator, 'hardwareConcurrency', orig);
+    document.documentElement.classList.remove('lite');
   });
 });

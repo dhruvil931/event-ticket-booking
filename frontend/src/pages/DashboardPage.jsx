@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { fetchEvents, searchEvents } from '../api/eventsApi.js';
+import { fetchEvents, getCachedEvents, searchEvents } from '../api/eventsApi.js';
 import { bookTicketsRequest } from '../api/bookingsApi.js';
 import { getErrorMessage } from '../utils/formatters.js';
 import { useDebounce } from '../hooks/useDebounce.js';
@@ -21,7 +21,7 @@ const PAGE_SIZE = 9;
 // Displays searchable, sortable upcoming events in grid or list view with 300 ms debounce.
 export default function DashboardPage() {
   const [searchParams] = useSearchParams();
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState(() => getCachedEvents()?.events || []);
   const [filters, setFilters] = useState(() => ({
     ...EMPTY_FILTERS,
     name: searchParams.get('name') || '',
@@ -31,7 +31,7 @@ export default function DashboardPage() {
   const [sort, setSort] = useState('soonest');
   const [viewMode, setViewMode] = useState('grid');
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !getCachedEvents());
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -39,7 +39,8 @@ export default function DashboardPage() {
   const { favoriteIds, toggleFavorite } = useFavorites();
 
   const loadEvents = useCallback(async (activeFilters, signal) => {
-    setLoading(true);
+    const hasFilters = Object.values(activeFilters).some((v) => v !== '');
+    if (hasFilters || !getCachedEvents()) setLoading(true);
     try {
       const hasFilters = Object.values(activeFilters).some((v) => v !== '');
       const list = hasFilters ? await searchEvents(activeFilters, signal) : await fetchEvents(signal);

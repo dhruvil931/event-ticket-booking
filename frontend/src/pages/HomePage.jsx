@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mic2, Music, Theater, Trophy } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { fetchEvents } from '../api/eventsApi.js';
+import { fetchEvents, getCachedEvents } from '../api/eventsApi.js';
 import { bookTicketsRequest } from '../api/bookingsApi.js';
 import { CATEGORY_STYLES, getErrorMessage } from '../utils/formatters.js';
 import { useCountUp } from '../hooks/useCountUp.js';
@@ -26,39 +26,39 @@ const CATEGORY_TILES = [
 
 // Displays the Home landing page with 3D hero, horizontal featured snap row, categories, and story.
 export default function HomePage() {
-  const [events, setEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [events, setEvents] = useState(() => getCachedEvents()?.events || []);
+  const [loading, setLoading] = useState(() => !getCachedEvents());
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const { favoriteIds, toggleFavorite } = useFavorites();
   const { ref: statsRef, isRevealed: statsVisible } = useReveal(0.2);
 
-  const loadFeatured = async () => {
-    setLoading(true);
-    try { setEvents(await fetchEvents()); }
+  const loadFeatured = useCallback(async (force = false) => {
+    if (!getCachedEvents()) setLoading(true);
+    try { setEvents(await fetchEvents(undefined, { force })); }
     catch (err) { toast.error(getErrorMessage(err, 'Failed to load featured events')); }
     finally { setLoading(false); }
-  };
+  }, []);
 
-  useEffect(() => { loadFeatured(); }, []);
+  useEffect(() => { loadFeatured(false); }, [loadFeatured]);
 
-  const featured = [...events].filter((e) => e.seats_available > 0).sort((a, b) => a.seats_available - b.seats_available).slice(0, 6);
-  const ticketsBooked = events.reduce((s, e) => s + Math.max(0, e.total_seats - e.seats_available), 0);
+  const featured = useMemo(() => [...events].filter((e) => e.seats_available > 0).sort((a, b) => a.seats_available - b.seats_available).slice(0, 6), [events]);
+  const ticketsBooked = useMemo(() => events.reduce((s, e) => s + Math.max(0, e.total_seats - e.seats_available), 0), [events]);
   const countEvents = useCountUp(events.length, 400, statsVisible);
   const countBooked = useCountUp(ticketsBooked, 400, statsVisible);
   const countUsers = useCountUp(Math.max(12, Math.round(ticketsBooked * 0.6)), 400, statsVisible);
 
-  const handleConfirm = async (eventId, tickets) => {
+  const handleConfirm = useCallback(async (eventId, tickets) => {
     setBookingBusy(true);
     try {
       const booking = await bookTicketsRequest(eventId, tickets);
       toast.success(`Booked ${tickets} ticket${tickets > 1 ? 's' : ''}!`);
       setConfirmedBooking(booking);
-      await loadFeatured();
+      await loadFeatured(true);
     } catch (err) { toast.error(getErrorMessage(err, 'Booking failed')); }
     finally { setBookingBusy(false); }
-  };
+  }, [loadFeatured]);
 
   return (
     <main>
