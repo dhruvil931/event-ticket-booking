@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Moon, ShieldCheck, Sun, Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -15,15 +15,24 @@ const PREFETCHERS = {
   '/admin': () => import('../pages/AdminPage.jsx'),
 };
 
-// Displays the observer-driven glass navbar with sliding active indicator and theme toggle.
-export default function Navbar({ scrolled = false }) {
+// Displays the observer-driven glass navbar with sliding active indicator and route prefetch.
+export default function Navbar({ sentinelRef }) {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const { isDark, toggleTheme } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
   const navRef = useRef(null);
   const tabRefs = useRef({});
   const onDarkHero = pathname === '/' && !scrolled;
+
+  useEffect(() => {
+    const target = sentinelRef?.current;
+    if (!target || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    obs.observe(target);
+    return () => obs.disconnect();
+  }, [sentinelRef]);
 
   const tabs = [
     { to: '/', label: 'Home', end: true },

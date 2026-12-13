@@ -1,23 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-// Adds 'is-revealed' via IntersectionObserver once on enter (fallback for view timelines).
-export function useReveal(threshold = 0.1) {
+// Reveals elements once on scroll via DOM class without React re-renders.
+export function useReveal(threshold = 0.08) {
   const ref = useRef(null);
-  const [isRevealed, setIsRevealed] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    return Boolean(reduced || typeof IntersectionObserver === 'undefined');
-  });
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || isRevealed || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!el) return undefined;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('lite');
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      el.classList.add('is-revealed');
+      return undefined;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           el.classList.add('is-revealed');
-          setIsRevealed(true);
           observer.unobserve(el);
         }
       },
@@ -26,7 +25,7 @@ export function useReveal(threshold = 0.1) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isRevealed, threshold]);
+  }, [threshold]);
 
-  return { ref, isRevealed };
+  return { ref };
 }

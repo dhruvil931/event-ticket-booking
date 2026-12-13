@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext.jsx';
@@ -6,12 +6,12 @@ import { usePerformanceMode } from './hooks/usePerformanceMode.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AdminRoute from './components/AdminRoute.jsx';
 import ScrollProgressBar from './components/ScrollProgressBar.jsx';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import MobileBottomNav from './components/MobileBottomNav.jsx';
+import BackToTop from './components/BackToTop.jsx';
 import Skeleton from './components/Skeleton.jsx';
 
-const Navbar = lazy(() => import('./components/Navbar.jsx'));
-const Footer = lazy(() => import('./components/Footer.jsx'));
-const MobileBottomNav = lazy(() => import('./components/MobileBottomNav.jsx'));
-const BackToTop = lazy(() => import('./components/BackToTop.jsx'));
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
 const HomePage = lazy(() => import('./pages/HomePage.jsx'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
@@ -37,44 +37,29 @@ function PageLoader() {
   );
 }
 
-// Wraps authenticated pages with observer-based Navbar, progress bar, footer, and back-to-top.
+// Wraps pages with static shell components and scroll-isolated sentinel refs.
 function AuthenticatedLayout({ children }) {
   const { pathname } = useLocation();
-  const [scrolled, setScrolled] = useState(false);
-  const [showTop, setShowTop] = useState(false);
   const navSentinelRef = useRef(null);
   const topSentinelRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined;
-    const obs = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.target === navSentinelRef.current) setScrolled(!entry.isIntersecting);
-        if (entry.target === topSentinelRef.current) setShowTop(!entry.isIntersecting);
-      }
-    });
-    if (navSentinelRef.current) obs.observe(navSentinelRef.current);
-    if (topSentinelRef.current) obs.observe(topSentinelRef.current);
-    return () => obs.disconnect();
-  }, []);
 
   return (
     <div className="relative min-h-screen flex flex-col pb-16 md:pb-0 bg-[var(--bg)] text-[var(--text)]">
       <div ref={navSentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-6 w-px pointer-events-none" />
       <div ref={topSentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-screen w-px pointer-events-none" />
       <ScrollProgressBar />
-      <Navbar scrolled={scrolled} />
+      <Navbar sentinelRef={navSentinelRef} />
       <div className={`flex-1 ${pathname === '/' ? '-mt-16' : ''}`}>
         {children}
       </div>
       <Footer />
-      <BackToTop visible={showTop} />
+      <BackToTop sentinelRef={topSentinelRef} />
       <MobileBottomNav />
     </div>
   );
 }
 
-// Configures code-split routes, tab visibility pausing, and themed toast notifications.
+// Configures code-split pages, Lite mode hook, tab visibility pausing, and themed toasts.
 export default function App() {
   usePerformanceMode();
 

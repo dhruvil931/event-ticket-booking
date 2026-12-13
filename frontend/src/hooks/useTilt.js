@@ -7,8 +7,7 @@ export function useTilt(maxDeg = 8) {
   const lastRef = useRef({ x: -1, y: -1 });
 
   const isDisabled = () => {
-    if (window.innerWidth < 1024) return true;
-    if (document.documentElement.classList.contains('lite')) return true;
+    if (window.innerWidth < 1024 || document.documentElement.classList.contains('lite')) return true;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const touchOnly = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches;
     return Boolean(reduced || touchOnly);
@@ -34,8 +33,8 @@ export function useTilt(maxDeg = 8) {
       const py = (clientY - rect.top) / rect.height;
       el.style.setProperty('--rx', `${((0.5 - py) * 2 * maxDeg).toFixed(2)}deg`);
       el.style.setProperty('--ry', `${((px - 0.5) * 2 * maxDeg).toFixed(2)}deg`);
-      el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      el.style.setProperty('--gx', `${((px - 0.5) * 40).toFixed(1)}px`);
+      el.style.setProperty('--gy', `${((py - 0.5) * 40).toFixed(1)}px`);
       el.style.setProperty('--glare', '1');
     });
   }, [maxDeg]);

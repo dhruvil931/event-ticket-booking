@@ -143,7 +143,8 @@
   }
   .tilt-glare {
     opacity: var(--glare, 0);
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.2), transparent 60%);
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 62%);
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
     transition: opacity 100ms ease-out;
   }
 
