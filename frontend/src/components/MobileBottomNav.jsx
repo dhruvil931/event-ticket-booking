@@ -17,7 +17,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md"
+      className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]"
     >
       <div className="relative grid grid-cols-5 h-16">
         {activeIdx >= 0 && (

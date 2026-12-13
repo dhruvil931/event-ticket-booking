@@ -41,7 +41,7 @@ export default function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'ma
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden bg-[#0A0F1F]/70 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden bg-[#0A0F1F]/75 animate-fade-in"
       onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
     >
       <div

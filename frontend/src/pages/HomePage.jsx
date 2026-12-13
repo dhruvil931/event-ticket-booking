@@ -45,9 +45,9 @@ export default function HomePage() {
 
   const featured = [...events].filter((e) => e.seats_available > 0).sort((a, b) => a.seats_available - b.seats_available).slice(0, 6);
   const ticketsBooked = events.reduce((s, e) => s + Math.max(0, e.total_seats - e.seats_available), 0);
-  const countEvents = useCountUp(events.length, 600, statsVisible);
-  const countBooked = useCountUp(ticketsBooked, 600, statsVisible);
-  const countUsers = useCountUp(Math.max(12, Math.round(ticketsBooked * 0.6)), 600, statsVisible);
+  const countEvents = useCountUp(events.length, 400, statsVisible);
+  const countBooked = useCountUp(ticketsBooked, 400, statsVisible);
+  const countUsers = useCountUp(Math.max(12, Math.round(ticketsBooked * 0.6)), 400, statsVisible);
 
   const handleConfirm = async (eventId, tickets) => {
     setBookingBusy(true);
@@ -83,11 +83,11 @@ export default function HomePage() {
 
         <ScrollReveal className="space-y-4">
           <h2 className="section-title font-extrabold">Browse by Category</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 perspective-1000">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CATEGORY_TILES.map(({ key, icon: Icon, desc }, idx) => {
               const style = CATEGORY_STYLES[key];
               return (
-                <ScrollReveal key={key} delay={idx * 40}>
+                <ScrollReveal key={key} delay={idx * 20}>
                   <Link to={`/events?category=${key}`} className={`category-tile group relative overflow-hidden rounded-2xl bg-gradient-to-br ${style.gradient} p-6 min-h-[156px] text-white shadow-medium flex flex-col justify-between`}>
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-grid opacity-45" />
                     <Icon className="category-tile-icon relative z-10 w-7 h-7 text-amber-300" />

@@ -38,7 +38,7 @@ export default function FavoritesPage() {
 
       {loadingFavorites ? <EventSkeletonGrid /> : favoriteEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
-          <Heart className="w-12 h-12 mx-auto text-rose-500 animate-float" />
+          <Heart className="w-12 h-12 mx-auto text-rose-500" />
           <h3 className="text-lg font-bold">No favorites yet</h3>
           <p className="text-sm text-[var(--text-muted)]">Tap the heart icon on any event card to save it here.</p>
           <Link to="/events"><Button>Browse Events</Button></Link>

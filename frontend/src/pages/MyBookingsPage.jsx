@@ -71,7 +71,7 @@ export default function MyBookingsPage() {
         <div className="space-y-4">{[1, 2, 3].map((n) => <Skeleton key={n} className="h-44 rounded-2xl" />)}</div>
       ) : visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
-          <Ticket className="w-12 h-12 mx-auto text-[var(--primary)] animate-float" />
+          <Ticket className="w-12 h-12 mx-auto text-[var(--primary)]" />
           <h3 className="text-lg font-bold">No {tab} passes</h3>
           <p className="text-sm text-[var(--text-muted)]">Explore upcoming events and reserve your seats.</p>
           <Link to="/events"><Button>Browse Events</Button></Link>

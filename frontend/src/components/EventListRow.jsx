@@ -18,8 +18,8 @@ function EventListRow({ event, onBook, onToggleFavorite, isFavorited = false, in
 
   return (
     <article
-      style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
-      className="animate-fade-up rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 shadow-soft hover:shadow-medium hover:-translate-y-0.5 transition-transform duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }}
+      className="animate-fade-up rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5 shadow-soft hover:shadow-medium hover:-translate-y-0.5 transition-transform duration-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <span className={`hidden sm:block w-2.5 h-14 rounded-full bg-gradient-to-b ${style.gradient} shrink-0`} />

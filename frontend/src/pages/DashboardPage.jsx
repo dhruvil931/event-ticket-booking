@@ -92,7 +92,7 @@ export default function DashboardPage() {
 
       {loading ? <EventSkeletonGrid /> : sortedEvents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-12 text-center space-y-4">
-          <CalendarX2 className="w-12 h-12 mx-auto text-[var(--primary)] animate-float" />
+          <CalendarX2 className="w-12 h-12 mx-auto text-[var(--primary)]" />
           <h3 className="text-lg font-bold">No matching events found</h3>
           <p className="text-sm text-[var(--text-muted)]">Try clearing a filter or changing your search.</p>
           <Button onClick={() => setFilters(EMPTY_FILTERS)}>Show all upcoming events</Button>

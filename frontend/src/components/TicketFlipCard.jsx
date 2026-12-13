@@ -15,7 +15,7 @@ export default function TicketFlipCard({ booking, index = 0, onCancelClick }) {
   const qrValue = `STAGEPASS:${booking.id}:${booking.event_code || booking.event_id}`;
 
   return (
-    <div style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }} className="animate-fade-up perspective-1000">
+    <div style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }} className="animate-fade-up perspective-1000">
       <div className={`relative min-h-[210px] flip-card-inner ${flipped ? 'is-flipped' : ''}`}>
         <article className={`backface-hidden rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-soft flex flex-col sm:flex-row overflow-hidden ${!isConfirmed ? 'opacity-75 grayscale-[45%]' : ''}`}>
           <div className={`w-full h-2.5 sm:w-3 sm:h-auto bg-gradient-to-b ${style.gradient} shrink-0`} />

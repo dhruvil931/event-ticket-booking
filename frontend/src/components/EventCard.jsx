@@ -29,8 +29,8 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
     <article
       ref={ref}
       {...tiltHandlers}
-      style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
-      className="tilt-card animate-fade-up relative rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] shadow-soft hover:shadow-lifted flex flex-col"
+      style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }}
+      className="tilt-card animate-fade-up relative rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] shadow-soft hover:shadow-medium flex flex-col"
     >
       <div aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0 z-20" />
 
@@ -92,10 +92,10 @@ function EventCard({ event, onBook, onToggleFavorite, isFavorited = false, index
 
         <div className="pt-3 border-t border-dashed border-[var(--border)] flex items-center justify-between gap-3">
           <span className="font-num text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--text-muted)]">{event.code}</span>
-          <Button size="sm" variant={isDisabled ? 'secondary' : 'accent'} disabled={isDisabled} onClick={() => onBook(event)}>
+            <Button size="sm" variant={isDisabled ? 'secondary' : 'accent'} disabled={isDisabled} onClick={() => onBook(event)}>
             <Ticket className="w-3.5 h-3.5" />
             <span>{buttonLabel}</span>
-            {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-150" />}
+            {!isDisabled && <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-100" />}
           </Button>
         </div>
       </div>

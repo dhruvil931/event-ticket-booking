@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { usePerformanceMode } from './hooks/usePerformanceMode.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AdminRoute from './components/AdminRoute.jsx';
 import ScrollProgressBar from './components/ScrollProgressBar.jsx';
@@ -63,7 +64,7 @@ function AuthenticatedLayout({ children }) {
       <div ref={topSentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-screen w-px pointer-events-none" />
       <ScrollProgressBar />
       <Navbar scrolled={scrolled} />
-      <div key={pathname} className={`flex-1 animate-page-3d ${pathname === '/' ? '-mt-16' : ''}`}>
+      <div className={`flex-1 ${pathname === '/' ? '-mt-16' : ''}`}>
         {children}
       </div>
       <Footer />
@@ -75,6 +76,8 @@ function AuthenticatedLayout({ children }) {
 
 // Configures code-split routes, tab visibility pausing, and themed toast notifications.
 export default function App() {
+  usePerformanceMode();
+
   useEffect(() => {
     const syncVisibility = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
     document.addEventListener('visibilitychange', syncVisibility);

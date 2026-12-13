@@ -13,7 +13,7 @@ const BADGE_VARIANTS = {
 export default function Badge({ children, variant = 'neutral', pulse = false, className = '' }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-opacity duration-150 ${BADGE_VARIANTS[variant] || BADGE_VARIANTS.neutral} ${pulse ? 'animate-pulse-soft' : ''} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-opacity duration-100 ${BADGE_VARIANTS[variant] || BADGE_VARIANTS.neutral} ${pulse ? 'ring-1 ring-[#F59E0B]/40' : ''} ${className}`}
     >
       {children}
     </span>

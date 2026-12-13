@@ -6,6 +6,15 @@ import { useTheme } from '../hooks/useTheme.js';
 import NotificationBell from './NotificationBell.jsx';
 import ProfileMenu from './ProfileMenu.jsx';
 
+const PREFETCHERS = {
+  '/': () => import('../pages/HomePage.jsx'),
+  '/events': () => import('../pages/DashboardPage.jsx'),
+  '/calendar': () => import('../pages/CalendarPage.jsx'),
+  '/favorites': () => import('../pages/FavoritesPage.jsx'),
+  '/bookings': () => import('../pages/MyBookingsPage.jsx'),
+  '/admin': () => import('../pages/AdminPage.jsx'),
+};
+
 // Displays the observer-driven glass navbar with sliding active indicator and theme toggle.
 export default function Navbar({ scrolled = false }) {
   const { user } = useAuth();
@@ -33,11 +42,11 @@ export default function Navbar({ scrolled = false }) {
   }, [pathname, user?.role]);
 
   const headerClass = scrolled
-    ? 'border-b border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md shadow-soft'
+    ? 'border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-sm shadow-soft'
     : 'border-b border-transparent bg-transparent';
 
   return (
-    <header className={`sticky top-0 z-40 transition-[background-color,border-color,box-shadow] duration-200 ${headerClass}`}>
+    <header className={`sticky top-0 z-40 transition-[background-color,border-color] duration-150 ${headerClass}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2 font-extrabold text-lg tracking-tight shrink-0">
           <span className="p-2 rounded-xl brand-gradient text-white shadow-soft"><Ticket className="w-5 h-5" /></span>
@@ -51,9 +60,11 @@ export default function Navbar({ scrolled = false }) {
               to={tab.to}
               end={tab.end}
               ref={(node) => { tabRefs.current[tab.to] = node; }}
+              onMouseEnter={() => PREFETCHERS[tab.to]?.()}
+              onFocus={() => PREFETCHERS[tab.to]?.()}
               className={({ isActive }) => {
                 if (isActive) return `px-3 py-2 rounded-xl text-sm font-semibold ${onDarkHero ? 'text-amber-300' : 'text-[var(--primary)]'}`;
-                return `px-3 py-2 rounded-xl text-sm font-semibold transition-colors duration-150 ${
+                return `px-3 py-2 rounded-xl text-sm font-semibold transition-colors duration-100 ${
                   onDarkHero ? 'text-slate-200 hover:text-white' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`;
               }}
@@ -82,8 +93,8 @@ export default function Navbar({ scrolled = false }) {
               onDarkHero ? 'border-white/20 bg-white/10 hover:bg-white/20' : 'border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)]'
             }`}
           >
-            <Sun className={`w-4 h-4 text-[#FBBF24] absolute transition-all duration-150 ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'}`} />
-            <Moon className={`w-4 h-4 ${onDarkHero ? 'text-slate-100' : 'text-[var(--text)]'} absolute transition-all duration-150 ${isDark ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'}`} />
+            <Sun className={`w-4 h-4 text-[#FBBF24] absolute transition-[opacity,transform] duration-100 ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'}`} />
+            <Moon className={`w-4 h-4 ${onDarkHero ? 'text-slate-100' : 'text-[var(--text)]'} absolute transition-[opacity,transform] duration-100 ${isDark ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'}`} />
           </button>
           <NotificationBell />
           <div className="hidden md:block"><ProfileMenu /></div>
