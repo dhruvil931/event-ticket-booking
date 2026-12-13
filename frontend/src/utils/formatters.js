@@ -1,40 +1,17 @@
-// Category accent gradients, labels, and stock photography paths matching the design system palette.
+// Category accent CSS gradients and labels matching the midnight navy + electric indigo theme.
 export const CATEGORY_STYLES = {
-  concert: {
-    label: 'Concert',
-    gradient: 'from-indigo-700 to-indigo-500',
-    image: '/images/cat-concert.jpg',
-  },
-  conference: {
-    label: 'Conference',
-    gradient: 'from-sky-700 to-blue-600',
-    image: '/images/cat-conference.jpg',
-  },
-  sports: {
-    label: 'Sports',
-    gradient: 'from-emerald-700 to-teal-600',
-    image: '/images/cat-sports.jpg',
-  },
-  theatre: {
-    label: 'Theatre',
-    gradient: 'from-rose-700 to-red-800',
-    image: '/images/cat-theatre.jpg',
-  },
+  concert: { label: 'Concert', gradient: 'from-[#8B5CF6] via-purple-600 to-indigo-700' },
+  conference: { label: 'Conference', gradient: 'from-[#0EA5E9] via-blue-600 to-indigo-700' },
+  sports: { label: 'Sports', gradient: 'from-[#10B981] via-emerald-600 to-teal-700' },
+  theatre: { label: 'Theatre', gradient: 'from-[#F43F5E] via-rose-600 to-purple-800' },
 };
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  hour: 'numeric',
-  minute: '2-digit',
+  month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
 });
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
+  style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2,
 });
 
 // Formats a UTC ISO timestamp in the user's locale.
@@ -42,7 +19,7 @@ export function formatEventDate(isoString) {
   return dateFormatter.format(new Date(isoString));
 }
 
-// Formats a ticket price in Indian Rupees (₹).
+// Formats a ticket price in Indian Rupees.
 export function formatPrice(amount) {
   return priceFormatter.format(Number(amount || 0));
 }

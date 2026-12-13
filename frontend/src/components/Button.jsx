@@ -2,13 +2,15 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'border border-white/15 bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white shadow-[0_3px_0_0_rgba(30,58,138,0.6),0_8px_18px_-4px_rgba(37,99,235,0.38)] hover:from-indigo-600 hover:via-indigo-500 hover:to-blue-500',
+    'brand-gradient text-white border border-white/15 shadow-[0_3px_0_0_rgba(49,46,129,0.55),0_10px_20px_-6px_rgba(79,70,229,0.4)] hover:brightness-110',
+  accent:
+    'bg-[#F59E0B] dark:bg-[#FBBF24] text-[#0F172A] border border-amber-300/60 shadow-[0_3px_0_0_rgba(180,83,9,0.55),0_10px_20px_-6px_rgba(245,158,11,0.38)] hover:brightness-105',
   secondary:
-    'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 shadow-[0_2px_0_0_rgba(148,163,184,0.35)] hover:bg-slate-50 dark:hover:bg-slate-800',
+    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_2px_0_0_rgba(15,23,42,0.08)] hover:bg-[var(--surface-2)]',
   danger:
-    'border border-white/15 bg-gradient-to-r from-rose-700 to-red-700 text-white shadow-[0_3px_0_0_rgba(136,19,55,0.55),0_6px_14px_-4px_rgba(190,18,60,0.3)] hover:from-rose-600 hover:to-red-600',
+    'bg-[var(--danger)] text-white border border-white/15 shadow-[0_3px_0_0_rgba(153,27,27,0.55),0_8px_16px_-6px_rgba(239,68,68,0.35)] hover:brightness-110',
   ghost:
-    'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+    'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]',
 };
 
 const SIZES = {
@@ -17,7 +19,7 @@ const SIZES = {
   lg: 'px-5 py-3 text-sm rounded-xl',
 };
 
-// Displays a raised 3D button with cursor pointer, snappy hover/press transforms, and loading spinner.
+// Renders a tactile 3D button with layered lip shadow, 150 ms lift/press transforms, and loader.
 export default function Button({
   children,
   variant = 'primary',
@@ -31,7 +33,7 @@ export default function Button({
   const isDisabled = disabled || loading;
   const motionClass = isDisabled
     ? 'opacity-55 cursor-not-allowed'
-    : 'cursor-pointer hover:-translate-y-0.5 active:translate-y-0.5 active:scale-[0.98]';
+    : 'cursor-pointer hover:-translate-y-0.5 active:translate-y-[1px] active:scale-[0.98]';
 
   return (
     <button
